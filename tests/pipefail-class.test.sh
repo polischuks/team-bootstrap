@@ -19,12 +19,15 @@ set -uo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
 fail=0
 _chk() { if [ "$1" = "$2" ]; then echo "  PASS $3"; else echo "  FAIL $3 (got '$1' want '$2')" >&2; fail=$((fail + 1)); fi; }
+# GitHub runners start steps with SIGPIPE ignored, and a shell cannot restore a signal ignored at entry, so
+# the demonstrated 141 is unreachable there. Run the demonstration with the default disposition.
+_sigpipe_default() { python3 -c 'import os,signal,sys; signal.signal(signal.SIGPIPE, signal.SIG_DFL); os.execvp(sys.argv[1], sys.argv[1:])' "$@"; }
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 
 # --- AC-11: the mechanism, and that the neutralised form is immune ----------------------------------
 # A streaming producer (200k lines) feeding an early-exit consumer. The RAW form can rc-141; the
 # neutralised form (|| true) never does. This is the property every hazard site must have.
-_raw_rc="$(bash -c 'set -uo pipefail; seq 1 200000 | head -1 >/dev/null; echo $?')"
+_raw_rc="$(_sigpipe_default bash -c 'set -uo pipefail; seq 1 200000 | head -1 >/dev/null; echo $?')"
 _chk "$([ "$_raw_rc" = "141" ] && echo hazard || echo safe)" hazard \
   "AC-11 precondition: a raw streaming|early-exit pipeline really does rc-141 (else this test proves nothing)"
 _neu_rc="$(bash -c 'set -uo pipefail; { seq 1 200000 | head -1 >/dev/null; } || true; echo $?')"

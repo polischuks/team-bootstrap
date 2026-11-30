@@ -1,0 +1,748 @@
+{
+  "_comment": "Pinned sources for skills-manifest.json, read by bin/install-skills.sh (ADR-0026). Text files, plus scripts that were read and listed under `code`.",
+  "skills": {
+    "30x-seo-ai-visibility": {
+      "repo": "norahe0304-art/30x-seo",
+      "commit": "b5655a19982c9297ee38f7d4db8d03ca15b5e724",
+      "license": "MIT",
+      "files": {
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "a42b3b0253cecea9af810c5207a67b0be8c9a0cfbf52b9302c3d26b063e7a86b"
+        },
+        "SKILL.md": {
+          "path": "skills/30x-seo-ai-visibility/SKILL.md",
+          "sha256": "2791830e0601b48139944427094785a670226d7df18caa93687555c233667552"
+        }
+      },
+      "requires": {
+        "file": [
+          "~/.config/dataforseo/auth"
+        ],
+        "note": "the owner's paid DataForSEO account"
+      },
+      "notice": "Queries go to the paid DataForSEO service: the owner's account and approval are needed; without them report the data as not available, never estimate it."
+    },
+    "ai-seo": {
+      "repo": "coreyhaines31/marketingskills",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/ai-seo/SKILL.md",
+          "sha256": "1eb9e2c4d35adc3b98e10703c03909a92d2e45244095287f88e023ce7c307024"
+        },
+        "references/agent-defaults.md": {
+          "path": "skills/ai-seo/references/agent-defaults.md",
+          "sha256": "4f009f323b381553961914bf7d67755ee3c178dd10f1570f61fe306cd0054b21"
+        },
+        "references/agent-readiness.md": {
+          "path": "skills/ai-seo/references/agent-readiness.md",
+          "sha256": "2d2d3b47c4efa6151bd463f8bdbd346101d7e9606946d7479f97aeb694cc7561"
+        },
+        "references/ai-attribution.md": {
+          "path": "skills/ai-seo/references/ai-attribution.md",
+          "sha256": "accaf004e50fd92d16e5e1b57ce0aa5f5c0f88d1ba7bb2ce6939de29fe3e1728"
+        },
+        "references/answer-accuracy.md": {
+          "path": "skills/ai-seo/references/answer-accuracy.md",
+          "sha256": "9c9115a720c6891fc7e0122d465ed38643170b026fa461de5971feb642f0da57"
+        },
+        "references/citations-vs-recommendations.md": {
+          "path": "skills/ai-seo/references/citations-vs-recommendations.md",
+          "sha256": "90adc950592b24d8ebd46460ef7ada6a2c4df0f4e4752903c93341cbe182b919"
+        },
+        "references/content-patterns.md": {
+          "path": "skills/ai-seo/references/content-patterns.md",
+          "sha256": "07ac95563bf96fdefc2dc0513908c8cf0241dfbf4d90ce61f9b4fbe8ed628d65"
+        },
+        "references/content-types.md": {
+          "path": "skills/ai-seo/references/content-types.md",
+          "sha256": "2323104990cb3057f3ce135c2b7bac71e5369992d5aeb24cec009c8f6d841d0b"
+        },
+        "references/format-volatility.md": {
+          "path": "skills/ai-seo/references/format-volatility.md",
+          "sha256": "235858ee4d820dd0b89d3c7ffc65f4f59c7904f63feef7d2fff78cc6818caddf"
+        },
+        "references/linkedin-ai-citations.md": {
+          "path": "skills/ai-seo/references/linkedin-ai-citations.md",
+          "sha256": "2bd191703b543fc5f3ae36f5e367ed6d5504ad38e7446797cd3c5fe23ababd4b"
+        },
+        "references/multilingual-and-commerce.md": {
+          "path": "skills/ai-seo/references/multilingual-and-commerce.md",
+          "sha256": "5d65db4b85c9c257f4d052a9b3b65bb2f72af140076e2b2dc4cf7dd34d111057"
+        },
+        "references/okf.md": {
+          "path": "skills/ai-seo/references/okf.md",
+          "sha256": "4abcab5b8ee90b63c5d09c98387a8ec3cdb8f5df33e75d3b4b91eb817283bfd8"
+        },
+        "references/platform-ranking-factors.md": {
+          "path": "skills/ai-seo/references/platform-ranking-factors.md",
+          "sha256": "82951391c75008b01d6025e591d8141f222cbb578054727f685cfb8178e5e49a"
+        },
+        "references/positioning-and-consensus.md": {
+          "path": "skills/ai-seo/references/positioning-and-consensus.md",
+          "sha256": "b7618247e57a4560c3785155c34de77adc232784b7dd91b2c44a77a73617b9b4"
+        },
+        "references/prompt-portfolio.md": {
+          "path": "skills/ai-seo/references/prompt-portfolio.md",
+          "sha256": "8891f4e747d4eb17a4a2f1d075a081d4261a6084eaa1e9fdb862ed09ebb505c0"
+        },
+        "references/youtube-ai-citations.md": {
+          "path": "skills/ai-seo/references/youtube-ai-citations.md",
+          "sha256": "eee24cd9f377db5f59933c775a740f5ff7ece9f238b051157ba72531d9507a99"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+        }
+      }
+    },
+    "api-and-interface-design": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/api-and-interface-design/SKILL.md",
+          "sha256": "e83d34f52ff12dd8a7c5134cd7e8140ea4541ec65e204f8a1e4cd366e30c4192"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "backlink-analyzer": {
+      "repo": "aaron-he-zhu/seo-geo-claude-skills",
+      "commit": "9640174989ba1ca15b28264af0f063e7b06d6284",
+      "license": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "664cd12e1c315650bf14cb1385359d13d4724ac03940ac10918390ef78e4f5e7"
+        },
+        "SKILL.md": {
+          "path": "monitor/backlink-analyzer/SKILL.md",
+          "sha256": "5632ce586633d7efe3e871e448ecc60bb1b0d148124d35503b503f5bae5ae1ec"
+        },
+        "references/analysis-templates.md": {
+          "path": "monitor/backlink-analyzer/references/analysis-templates.md",
+          "sha256": "6fba437004082975b3e54145023b5fb55441cb047b9e197fa1fea8b4977a4038"
+        },
+        "references/link-quality-rubric.md": {
+          "path": "monitor/backlink-analyzer/references/link-quality-rubric.md",
+          "sha256": "76f0cd63c35c541dd8769e1c59655dee4ceb25b1f103fe0eb7e1cb0394227600"
+        },
+        "references/outreach-templates.md": {
+          "path": "monitor/backlink-analyzer/references/outreach-templates.md",
+          "sha256": "acd94922161aa43e926671bac4b05690084595dbd27eaf9dfe9a5378a4adda07"
+        }
+      },
+      "notice": "Backlink data comes from the owner's SEO tool or export; without it report the data as not available. Links to other skills of that library are not shipped."
+    },
+    "brief": {
+      "repo": "calm-north/seojuice-skills",
+      "commit": "3f72a905cc9450108f14e111eaaf19c43024f9ef",
+      "license": "MIT",
+      "files": {
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "0e33bb0cabe61a98957664d6c9cd74e89eebd31db44361096129e062f4c7a359"
+        },
+        "SKILL.md": {
+          "path": "skills/brief/SKILL.md",
+          "sha256": "701923905a586a0aec358dd43fa4bd44edca0497685237b872e04e9562ee32fe"
+        }
+      }
+    },
+    "browser-testing-with-devtools": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/browser-testing-with-devtools/SKILL.md",
+          "sha256": "4e3aacd6a380cd25bc6c2d67fdd1c926a9b22535b8a62109ecd33cefd909e3d9"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "ci-cd-and-automation": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/ci-cd-and-automation/SKILL.md",
+          "sha256": "a6ed8ed56456b01ff8314c44eefc69897d9905ae4e06bb2b7036286efb79b5f0"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "code-review-and-quality": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/code-review-and-quality/SKILL.md",
+          "sha256": "2db1e850379f255fd3091ef278cde24cd6c7d2ba23e360cc52ea522c40d4396e"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "code-simplification": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/code-simplification/SKILL.md",
+          "sha256": "f0c5ed754057eb0c1e027e2587f59de816651feb5e837242296c43ea21cf621d"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "competitor-analysis": {
+      "repo": "aj-geddes/useful-ai-prompts",
+      "commit": "cf2b16f5db89294720543eb5190e7bd3f9e22f64",
+      "license": "MIT",
+      "files": {
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "440b82910046e9b5558f3088d2bd65df46e695d16ded92a9282146d7fff2ac3a"
+        },
+        "SKILL.md": {
+          "path": "skills/competitor-analysis/SKILL.md",
+          "sha256": "ed1a4a7718091be6d5b1ec15d33c37f66cb518e9a191375653c8044a97cd611d"
+        },
+        "references/competitive-insights-report.md": {
+          "path": "skills/competitor-analysis/references/competitive-insights-report.md",
+          "sha256": "b33201a9dfaeccadc84197977d0d368084838c75043141d95f57800ec1b43dce"
+        },
+        "references/competitive-matrix.md": {
+          "path": "skills/competitor-analysis/references/competitive-matrix.md",
+          "sha256": "3e754037bef124ffa5fc0d1cebd8e9e7380174af23724eb2166ee358231ce1b7"
+        },
+        "references/competitor-identification.md": {
+          "path": "skills/competitor-analysis/references/competitor-identification.md",
+          "sha256": "e2bed659ab51ae51ace71a284f598ee9c91b8654a077947236d9a9a30065d040"
+        },
+        "references/swot-analysis.md": {
+          "path": "skills/competitor-analysis/references/swot-analysis.md",
+          "sha256": "5cc2aa86c4ba0bde89ac3d42763f4ad14c3c6c15b631fae97ff61dc7510f55f2"
+        },
+        "templates/process-template.md": {
+          "path": "skills/competitor-analysis/templates/process-template.md",
+          "sha256": "84b6437e51f562685d3f6052b11c5df7f9091d5ae38352782e6955c28f289c43"
+        }
+      }
+    },
+    "context-engineering": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/context-engineering/SKILL.md",
+          "sha256": "8b736cb9e55b82b265ab6ff78349c0e826e8a6df550deddf665b7fb3ff858b63"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "data-storyteller": {
+      "repo": "dkyazzentwatwa/chatgpt-skills",
+      "commit": "103b4308f65df393e76765cb1ce12395d9cf5106",
+      "license": null,
+      "license_note": "the repository publishes no licence, so the plugin does not copy it; an already installed copy is used as is",
+      "files": {},
+      "substitute": [
+        "statistical-analysis",
+        "data-visualization"
+      ]
+    },
+    "data-visualization": {
+      "repo": "anthropics/knowledge-work-plugins",
+      "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "license": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26"
+        },
+        "SKILL.md": {
+          "path": "data/skills/data-visualization/SKILL.md",
+          "sha256": "5811e8b3547cda6bc8af118aaf0d7589e8861cdc9facce6372dc78aea99ab87d"
+        }
+      }
+    },
+    "debugging-and-error-recovery": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/debugging-and-error-recovery/SKILL.md",
+          "sha256": "21f3960f5d7ae2cc95c40896545004dbbcbbd752ea65fc2d53962554d4174220"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "deprecation-and-migration": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/deprecation-and-migration/SKILL.md",
+          "sha256": "6a624f942e09c69863a4219b9bd5d56975026b67b0c70bc83385ffd2120b6142"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "documentation-and-adrs": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/documentation-and-adrs/SKILL.md",
+          "sha256": "b60d503925bbaacee7fd63935db70b9ced5b2514ff5a56a672130e01b9690bc5"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "doubt-driven-development": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/doubt-driven-development/SKILL.md",
+          "sha256": "6fa1fcd8420c28daf7e53c5b08b0f20b907911efd2a6d9bce0b9740da20a4008"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "frontend-ui-engineering": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/frontend-ui-engineering/SKILL.md",
+          "sha256": "29a3e53d57c0a128831a20730ae874a8c4fda40c001fcdc15f8e9ad4b5f72f1b"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "git-workflow-and-versioning": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/git-workflow-and-versioning/SKILL.md",
+          "sha256": "b7465d187935c52546d39fdc7bd6ac36d94eda25a9500ef8c18b767d2eb116ea"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "idea-refine": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/idea-refine/SKILL.md",
+          "sha256": "79e773058963adc7646b0115b4f8a4afc974c5ff95843e4ef1cafff3cb51899e"
+        },
+        "examples.md": {
+          "path": "skills/idea-refine/examples.md",
+          "sha256": "563204bfbf2f80a444151695205af4cb759e722b3d1e5460e08f278a69c89ba1"
+        },
+        "frameworks.md": {
+          "path": "skills/idea-refine/frameworks.md",
+          "sha256": "161ebc18fdf2d996bc62a87a2d747cf1bf53548354f8925de25c732c27f00309"
+        },
+        "refinement-criteria.md": {
+          "path": "skills/idea-refine/refinement-criteria.md",
+          "sha256": "1ca2973a4d01b5cb37ab7ddb2eff77fa4e792634a33d0ce44961c068fc88d51a"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "image-generation": {
+      "repo": "bytedance/deer-flow",
+      "commit": "191b60a326f3031298d109dc4e8117ac40a00b23",
+      "license": "MIT",
+      "files": {
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "b23dff4d4bac8d17b6efaaa7e88c2b730149c4dda45699ce676b719cfdffe7e1"
+        },
+        "SKILL.md": {
+          "path": "skills/public/image-generation/SKILL.md",
+          "sha256": "4928a28377df41197d7cfa16a78081a135e6c0b253d020dbd6f0a44a2639965f"
+        },
+        "scripts/generate.py": {
+          "path": "skills/public/image-generation/scripts/generate.py",
+          "sha256": "7e79f20d808bda98a957c7e8ffa3d00bed22ed4e8744ee7911ec3e48950fd5ac"
+        }
+      },
+      "code": [
+        "scripts/generate.py"
+      ],
+      "requires": {
+        "env": [
+          "GEMINI_API_KEY"
+        ],
+        "note": "the owner's Google Gemini key",
+        "python_file": "third-party/python/image-generation.txt"
+      },
+      "edits": {
+        "SKILL.md": [
+          [
+            "- You don't need to check the folder under `/mnt/user-data`\n",
+            ""
+          ],
+          [
+            "python /mnt/skills/public/image-generation/scripts/generate.py",
+            "~/.claude/skills/image-generation/run.sh scripts/generate.py"
+          ],
+          [
+            "/mnt/user-data/workspace/",
+            "./"
+          ],
+          [
+            "/mnt/user-data/outputs/",
+            "./"
+          ],
+          [
+            "/mnt/user-data/uploads/",
+            "./"
+          ],
+          [
+            "[!NOTE]\nDo NOT read the python file, just call it with the parameters.\n",
+            ""
+          ],
+          [
+            "Read the following template file only when matching the user request.\n\n- [Doraemon Comic](templates/doraemon.md)",
+            "No templates are shipped."
+          ]
+        ]
+      },
+      "notice": "Prompts and reference images are sent to Google's Gemini API and billed to the owner's key: ask for approval before a run. Do not depict other people's characters or brands."
+    },
+    "incremental-implementation": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/incremental-implementation/SKILL.md",
+          "sha256": "df66536610071727feae1ca95f3c391c248ad828041750ccd3699cce763aa00b"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "performance-optimization": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/performance-optimization/SKILL.md",
+          "sha256": "665a83a7218d6aebd02ca329a7b2422cf28f7c55cb56f870c05e12047770245c"
+        },
+        "references/optimization-patterns.md": {
+          "path": "skills/performance-optimization/references/optimization-patterns.md",
+          "sha256": "fbf724076ffb8ac1a28e1a2773c0b550f5361090024b2dd32e5a682c69b7945f"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "planning-and-task-breakdown": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/planning-and-task-breakdown/SKILL.md",
+          "sha256": "ed0f90cc5951ddd4bcab7f871f64efec93a49af9279ef93bc470da77ad8da3f7"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "research-synthesis": {
+      "repo": "anthropics/knowledge-work-plugins",
+      "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "license": "Apache-2.0",
+      "files": {
+        "SKILL.md": {
+          "path": "design/skills/research-synthesis/SKILL.md",
+          "sha256": "40048615dc81fc8b9b06104769498214d61a35ae4518a0995a12bbbd0ab945a1"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26"
+        }
+      }
+    },
+    "security-and-hardening": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/security-and-hardening/SKILL.md",
+          "sha256": "2e3fc60eed5aba97fe416f3f3c9317fdb014a682925ec70a733c3ff99e4b9858"
+        },
+        "references/hardening-patterns.md": {
+          "path": "skills/security-and-hardening/references/hardening-patterns.md",
+          "sha256": "2e1b93a502b4cdb0258404441f3aab029b0cce4003fbbcc61af9a2de18bab9ab"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "seo-aeo-best-practices": {
+      "repo": "sanity-io/agent-toolkit",
+      "commit": "ad50ea46c430c68df8dc4d08d43ae6ac1c1aa4f1",
+      "license": "MIT",
+      "files": {
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "0c0014ad61d54783a1c7c71585fc62a8e9e4ae1c913bc8606d9b9183dfd652b4"
+        },
+        "SKILL.md": {
+          "path": "skills/seo-aeo-best-practices/SKILL.md",
+          "sha256": "21d5865242c9939ee524ec0cc396c3098ccd7eac846ca9e043789beef22c9c25"
+        },
+        "references/aeo-considerations.md": {
+          "path": "skills/seo-aeo-best-practices/references/aeo-considerations.md",
+          "sha256": "b9f7c5eca66a0b3594e57b648838f3e01c8daf39d69dfd542bc14199bc3ccd74"
+        },
+        "references/eeat-principles.md": {
+          "path": "skills/seo-aeo-best-practices/references/eeat-principles.md",
+          "sha256": "7ff154f8f26df3a597f9f5f72751eda28f19f9064b8126b3c6cfb298fb700b22"
+        },
+        "references/structured-data.md": {
+          "path": "skills/seo-aeo-best-practices/references/structured-data.md",
+          "sha256": "e61b75e85c4ad34caaa13a0dcf9e9f391ca609d0099db9419860734b5da78949"
+        },
+        "references/technical-seo.md": {
+          "path": "skills/seo-aeo-best-practices/references/technical-seo.md",
+          "sha256": "0f35171b8d423125143f10c9ec07a7fd46f7096e1da443b5fa00b8717b20d069"
+        }
+      }
+    },
+    "shipping-and-launch": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/shipping-and-launch/SKILL.md",
+          "sha256": "726f3e546369db289160b8d42195590f00b6432887e17bf19070dcc9a347fe39"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "social-media-posts": {
+      "repo": "jezweb/claude-skills",
+      "commit": "cfad81649a24e8cee5157e57e361b9c0b397295d",
+      "license": "MIT",
+      "files": {
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "4530f92f44fe545e18773c7bbe0c312b0f04b78c161bdb784ff24f0ace9a5592"
+        },
+        "SKILL.md": {
+          "path": "plugins/social-media/skills/social-media-posts/SKILL.md",
+          "sha256": "64e41fcb0dd59061caa7f43c18348f12192aa2310da926f9367bcd9d25a7c787"
+        }
+      }
+    },
+    "source-driven-development": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/source-driven-development/SKILL.md",
+          "sha256": "c59faf851377f0eeda45306398d16eb96d77ab1c2fd3e1a7fb58e9a0af33c1e9"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "spec-driven-development": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/spec-driven-development/SKILL.md",
+          "sha256": "c4b97ce3d7f24be0e67fd612c7595f65504872e3a9f8d338d098b2363fdb66ef"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "statistical-analysis": {
+      "repo": "anthropics/knowledge-work-plugins",
+      "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "license": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26"
+        },
+        "SKILL.md": {
+          "path": "data/skills/statistical-analysis/SKILL.md",
+          "sha256": "91a15cfc144efffcd622b09827362a73993a3ff30e3a78114801832477c9f8a0"
+        }
+      }
+    },
+    "test-driven-development": {
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "license": "MIT",
+      "files": {
+        "SKILL.md": {
+          "path": "skills/test-driven-development/SKILL.md",
+          "sha256": "7c0c6ac057c19d7f8be65d9f49c3a638703b868f4625c78b70da5439d5d74fca"
+        },
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        }
+      }
+    },
+    "web-performance-audit": {
+      "repo": "aj-geddes/useful-ai-prompts",
+      "commit": "cf2b16f5db89294720543eb5190e7bd3f9e22f64",
+      "license": "MIT",
+      "files": {
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "440b82910046e9b5558f3088d2bd65df46e695d16ded92a9282146d7fff2ac3a"
+        },
+        "SKILL.md": {
+          "path": "skills/web-performance-audit/SKILL.md",
+          "sha256": "16be9659e2fa6732f001bfee4ca7cfa926b40e5536ed2dc72791568ad8cda8da"
+        },
+        "references/monitoring-continuous-improvement.md": {
+          "path": "skills/web-performance-audit/references/monitoring-continuous-improvement.md",
+          "sha256": "64e983b359a1537c97609b2b022d8b4ad5030a012b80c4bb08f41d5a7eb8e770"
+        },
+        "references/optimization-strategies.md": {
+          "path": "skills/web-performance-audit/references/optimization-strategies.md",
+          "sha256": "c01d9e3a715de26414b764dc31d86315049b768838ca5a9b805dd24af38806fe"
+        },
+        "references/performance-analysis-process.md": {
+          "path": "skills/web-performance-audit/references/performance-analysis-process.md",
+          "sha256": "e16315fb1ea5d75990f126cd137819153ac22f1aea7dc51b6ae1a5388eec9140"
+        },
+        "references/performance-metrics.md": {
+          "path": "skills/web-performance-audit/references/performance-metrics.md",
+          "sha256": "9eca2d647f91534ba5ff4ebad6f831930049ed63303f3f38bba80fa12dc423a8"
+        }
+      }
+    },
+    "web-scraper": {
+      "repo": "guia-matthieu/clawfu-skills",
+      "commit": "91ed0b5bc265c8c3c555c67c441e0d25e84c118f",
+      "license": "MIT",
+      "files": {
+        "LICENSE": {
+          "path": "LICENSE",
+          "sha256": "d40b84da00219ae021f76224ef12da9762d092f2fbbf02923d1e96fadc1e400c"
+        },
+        "SKILL.md": {
+          "path": "skills/automation/web-scraper/SKILL.md",
+          "sha256": "eafdd6a3d62c28610f8319c051b5799e86bb0e86dd002d2deb353f2ec5d25da9"
+        },
+        "scripts/main.py": {
+          "path": "skills/automation/web-scraper/scripts/main.py",
+          "sha256": "1c2613cacca56973eb49f4c254ad69f7376e3fdac34d534ea55d0e0dc695a616"
+        }
+      },
+      "code": [
+        "scripts/main.py"
+      ],
+      "requires": {
+        "python_file": "third-party/python/web-scraper.txt"
+      },
+      "edits": {
+        "SKILL.md": [
+          [
+            "pip install beautifulsoup4 requests pandas click lxml",
+            "# nothing to install: run.sh prepares a private environment on first use"
+          ],
+          [
+            "python scripts/main.py",
+            "~/.claude/skills/web-scraper/run.sh scripts/main.py"
+          ]
+        ]
+      },
+      "notice": "Respect robots and terms of the site. Collecting personal data (the `emails` and `business` modes) needs the owner's approval."
+    }
+  }
+}

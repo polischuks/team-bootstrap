@@ -17,7 +17,7 @@ Activates the **planning composite role**: the agent reads spec + AGENTS.md, the
 
 - A scoped plan (list of changes, files affected, tests to run)
 - **A best-practices brief for any novel/risky domain** — dispatch `discovery-research` (clean
-  context, `tavily-research`) once per novel domain so the change is built against current practice,
+  context, cited web research) once per novel domain so the change is built against current practice,
   not stale memory; skip familiar/in-house domains and log the skip
   ([../best-practices-research.md](../best-practices-research.md)).
 - Open questions (if any) → if non-empty, return `needs_input` and stop

@@ -214,6 +214,7 @@ fi
 # lands ~70% of the time). This run executes the full Test: suite + the whole gate cascade and routinely
 # exceeds the Bash tool's ~2-minute default timeout; a killed run reads as a FAILURE and forces a full
 # re-run. Invoke it with a long timeout (e.g. 600000 ms) or in the background.
+refuse_dangling_pin verify-batch || exit 1
 echo "verify-batch: NOTE — runs the full Test: suite + gate cascade; can exceed the ~2-minute Bash default. Invoke with a long timeout (e.g. 600000) or in the background — a killed run reads as a failure. (#95)" >&2
 
 gate "quality-gate (typecheck + lint)"      "$here/quality-gate.sh" .
@@ -223,6 +224,7 @@ gate "gate-integrity (no skip / disabled)"   "$here/check-gate-integrity.sh" .
 gate "role-triples (a dispatchable role is complete)" "$here/check-role-triples.sh" .
 gate "roles-are-agents (agent-is-source: no dup playbook, no external dispatch, #148)" "$here/check-roles-are-agents.sh" .
 gate "roles-portable (cast resolves from agents/ alone, AC-4)" "$here/check-roles-portable.sh" .
+gate "third-party (a role's method is present, pinned and connected, ADR-0026)" "$here/check-third-party.sh" .
 gate "role-liveness (every routed role is load-bearing, P12)" "$here/check-role-liveness.sh" .
 gate "context-phrasing (facts, never imperatives)" "$here/check-context-phrasing.sh" .
 gate "version-sync (manifests agree)"        "$here/check-version-sync.sh" .

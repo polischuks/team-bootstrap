@@ -93,6 +93,26 @@ skill_path() {
   fi
 }
 
+# resolve a pipeline alias (mvp, single-thread, audit, incident → full) and refuse an unknown name
+if command -v python3 >/dev/null 2>&1; then
+  resolved="$(python3 -c 'import json,sys
+d=json.load(open(sys.argv[1])); p=d.get("aliases",{}).get(sys.argv[2],sys.argv[2])
+print(p if p in d["pipelines"] else "")' "$MANIFEST" "$PIPELINE" 2>/dev/null || true)"
+  [ -n "$resolved" ] || { echo "ERROR: unknown pipeline '$PIPELINE'" >&2; exit 64; }
+  PIPELINE="$resolved"
+fi
+
+# a skill that may not be copied (no licence) is satisfied by ALL of its licensed substitutes (skills-lock.json)
+substituted() {
+  command -v python3 >/dev/null 2>&1 || return 1
+  local subs s
+  subs="$(python3 -c 'import json,sys
+try: print(" ".join(json.load(open(sys.argv[1]))["skills"].get(sys.argv[2],{}).get("substitute",[])))
+except Exception: pass' "${MANIFEST%/*}/skills-lock.json" "$1" 2>/dev/null || true)"
+  [ -n "$subs" ] || return 1
+  for s in $subs; do [ -n "$(skill_path "$s")" ] || return 1; done
+}
+
 required_missing=0
 recommended_missing=0
 results=()
@@ -100,6 +120,7 @@ results=()
 while IFS=$'\t' read -r tier name fallback; do
   [ -z "$name" ] && continue
   path=$(skill_path "$name")
+  if [ -z "$path" ] && substituted "$name"; then path="(licensed substitutes)"; fi
   if [ -n "$path" ]; then
     status="installed"
   else

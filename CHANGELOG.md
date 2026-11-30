@@ -2,6 +2,37 @@
 
 All notable changes to team-bootstrap. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.0] — 2026-11-30
+
+**Third-party methods lead 17 roles.** MINOR — role behaviour changes, handoff contracts do not. Per the owner's role→skill map
+([ADR-0026](docs/adr/0026-third-party-role-methods.md)).
+
+- **Replaced method, same contract:** `ui-designer`, `frontend-engineer`, `product-marketer`, `growth-marketer`,
+  `product-manager`, `ux-researcher`, `stakeholder-communicator`, `discovery-research`, `test-designer`,
+  `community-manager`, `customer-success-manager` (agents 3.1.0); `funnel-auditor`, `market-analyst`,
+  `cto-architect`, `incident-responder`, `customer-health-analyst`, `financial-analyst` (playbooks 1.2.0).
+- **Connected and installed:** 14 skills ship in `skills/` and are installed with the plugin; agents preload them,
+  inline roles load them or block. Other missing skills are installed from `skills-lock.json` by
+  `bin/install-skills.sh` (first session and `/deliver` Phase 0). Kill-switch `TEAM_BOOTSTRAP_SKILL_INSTALL=off`.
+- **Every manifest skill has a source and works:** self-granted tool rights removed, foreign paths rewritten, scripts
+  run in a private environment (`bin/skill-run.sh`), `--doctor` names missing keys and accounts.
+- **Pinned and gated:** licences, commits and hashes in `third-party/manifest.json`; `bin/check-third-party.sh` is
+  wired into `verify-batch`.
+- **Removed:** `persona-customer-support` (a Gmail/Chat operating skill, not persona modelling).
+- **Privacy:** no role requires or recommends `humanize`, `humanize-ai-text`, `tavily-research` or `copywriter`;
+  `community-manager`, `partnerships-lead` and `customer-success-manager` no longer block on them.
+- **Also removed from the manifest:** `find-keywords`, `seo-audit`, `seo-geo`, `programmatic-seo` (no role uses them any
+  more).
+- **Roles' rules:** `incident-responder` treats possible exposure of personal data or credentials as at least P2 with
+  legal/privacy involved at once; an active incident never waits for a skill.
+- **Fixed — phantom runs:** a delivery run is armed only by the command at the start of the prompt or by the model
+  invoking the skill (`PreToolUse[Skill]`), no longer by any text that mentions it.
+- **Fixed — silent gates:** a `TEAM_BOOTSTRAP_RUN` that names no run no longer makes the gates pass while another run
+  is armed.
+- **Independent review (2026-11-30)** fixed before release: unknown pipelines are an error, a tampered download blocks in
+  every tier, frontmatter allowlist, hash-pinned Python packages, lost house method restored.
+- **Migration note:** the mapped skill leads; the house method remains for what it does not cover.
+
 ## [4.0.0] — 2026-09-13
 
 **Roles are first-class agents (agent-is-source).** MAJOR — the delivery cast is now 37 self-contained

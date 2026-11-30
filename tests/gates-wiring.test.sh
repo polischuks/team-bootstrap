@@ -29,6 +29,7 @@ for s in check-enforcement check-completeness check-seam-ack check-tdd check-dif
          check-mutation check-version-sync check-delivery check-role-triples check-context-phrasing check-role-liveness \
          check-roles-portable \
          check-roles-are-agents \
+         check-third-party \
          verify-batch; do
   [ -f "$here/bin/$s.sh" ] || { echo "  FAIL AC-7 $s: script missing" >&2; fail=$((fail + 1)); continue; }
   # A gate that lost its --self-test stops being independently checkable; that is a wiring fact too.

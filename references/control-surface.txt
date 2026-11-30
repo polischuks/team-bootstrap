@@ -77,6 +77,17 @@ agents
 references/review-types.txt
 profiles
 
+# third-party methods that lead roles (ADR-0026): the shipped skills, the pinned originals, the manifests that decide what
+# is required and installed, and the playbooks that carry methods. Editing one changes what a role is told to do.
+third-party
+skills
+skills-lock.json
+skills-manifest.json
+.claude-plugin/plugin.json
+references/roles
+bin/install-skills.sh
+bin/skill-run.sh
+
 # this list file is itself control surface: shrinking it is a control-surface edit (caught, modulo
 # the self-reference circularity for the list's own reader).
 references/control-surface.txt

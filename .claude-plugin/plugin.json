@@ -1,6 +1,6 @@
 {
   "name": "team-bootstrap",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Role-based AI delivery framework for Claude Code: run software-engineering tasks through Product, Architecture, Implementation, Review, and Release roles with structured handoffs, validation, and observability.",
   "license": "MIT",
   "author": {
@@ -9,6 +9,7 @@
   },
   "homepage": "https://github.com/polischuks/team-bootstrap",
   "repository": "https://github.com/polischuks/team-bootstrap",
+  "skills": ["./", "./skills/"],
   "keywords": [
     "claude-code",
     "agents",

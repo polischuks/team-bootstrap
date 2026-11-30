@@ -1,6 +1,6 @@
 ---
 name: culture-team-dd
-version: 1.1.0
+version: 1.1.1
 model: claude-sonnet-4-6
 compatible_pipelines: [audit-dd]
 tool_surface:
@@ -181,8 +181,8 @@ attrition_12mo_pct: <number>
 
 | Skill | When to invoke | What it gives |
 |---|---|---|
-| `tavily-research` | Compensation benchmarks (Levels.fyi, Pave, Carta), sentiment-source aggregation across Glassdoor + LinkedIn + Blind | Cited, multi-source synthesis with dates |
 | `web-scraper` | Glassdoor reviews aggregation (when accessible), LinkedIn employee-post scraping, company-page extraction | Structured extraction of review/post text + ratings |
+| cited web research (WebSearch / WebFetch) | Compensation benchmarks, sentiment sources | Dated, linked sources; no default third-party research service |
 | `research-synthesis` | Bucket exit-interview transcripts, engagement survey open-text, retention-call notes into themes | Theme extraction + pattern surfacing |
 
 Check availability before invoking: `bin/check-skills.sh audit-dd`. **Public sentiment must be ethically gathered** — `web-scraper` is appropriate for Glassdoor / LinkedIn public posts; do NOT use it for private Slack screenshots, internal HR systems, or anything behind authentication.

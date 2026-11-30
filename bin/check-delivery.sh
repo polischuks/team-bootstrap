@@ -233,6 +233,8 @@ fi
 root="${1:-.}"
 cd "$root" 2>/dev/null || { echo "check-delivery: bad dir '$root'" >&2; exit 64; }
 
+refuse_dangling_pin check-delivery || exit 1
+
 # --- resolve the harness run marker (the machine fact "delivery active") ------
 # Present + intends_code:true  => an ACTIVE delivery run; the gate becomes
 # fail-closed (absent/empty delivery is a FAILURE, not a skip) and commit-to-batch

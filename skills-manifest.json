@@ -1,56 +1,33 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "version": "1.4.0",
-  "description": "Skills referenced by team-bootstrap roles. Skills are external to this repo — install separately from your skill marketplace of choice (e.g. /plugin install <name>, or git clone into ~/.claude/skills/). Run bin/check-skills.sh to verify presence before invoking the relevant pipelines.",
+  "version": "1.5.0",
+  "description": "Skills team-bootstrap roles use. Missing ones are installed by bin/install-skills.sh from skills-lock.json; the 14 skills that lead roles ship in skills/ and are not listed here (ADR-0026).",
   "skill_root": "~/.claude/skills",
+  "aliases": { "mvp": "full", "single-thread": "full", "audit": "full", "incident": "full" },
   "pipelines": {
     "audit-dd": {
       "required": [],
       "recommended": [
         {
-          "name": "tavily-research",
-          "used_by": ["financial-analyst", "market-analyst", "ip-contracts-reviewer", "culture-team-dd"],
-          "purpose": "Multi-source cited research — 2026 SaaS comps, patent landscape, Glassdoor / Levels.fyi data, foundation-model TOS verification",
-          "fallback": "WebSearch + WebFetch (manual triangulation, more tokens)"
-        },
-        {
-          "name": "competitor-analysis",
-          "used_by": ["market-analyst"],
-          "purpose": "SWOT, positioning, differentiation across direct + adjacent competitors. Core skill for market-analyst.",
-          "fallback": "WebSearch + manual analysis (significantly more tokens and less structured)"
-        },
-        {
-          "name": "30x-seo-ai-visibility",
-          "used_by": ["market-analyst"],
-          "purpose": "Empirically measures brand visibility across ChatGPT / Claude / Perplexity / Gemini / Google AI Overview. Answers 'can LLMs reach our JTBD?' directly instead of by speculation.",
-          "fallback": "WebSearch each LLM platform manually (extremely token-expensive, less reliable)"
-        },
-        {
           "name": "data-storyteller",
-          "used_by": ["financial-analyst", "customer-health-analyst", "investment-thesis-author"],
+          "used_by": ["investment-thesis-author"],
           "purpose": "Narrative reports with charts, audits, comparisons, statistical summaries. Turns cohort tables into executive-ready output.",
           "fallback": "Raw tables in markdown (readable but not investor-punchy)"
         },
         {
           "name": "research-synthesis",
-          "used_by": ["customer-health-analyst", "culture-team-dd"],
-          "purpose": "Synthesize interview transcripts, support tickets, NPS open-text, exit surveys into themes + segment patterns + prioritized insights.",
-          "fallback": "Read transcripts directly, summarize manually"
+          "used_by": ["ux-designer", "business-analyst", "discovery-research"],
+          "purpose": "Synthesize raw research into themes + segment patterns.",
+          "fallback": "Read the sources and synthesize with evidence by hand"
         },
         {
           "name": "web-scraper",
-          "used_by": ["market-analyst", "culture-team-dd", "ip-contracts-reviewer"],
+          "used_by": ["culture-team-dd", "ip-contracts-reviewer"],
           "purpose": "Structured extraction from competitor pricing pages, Glassdoor reviews, OSS license pages",
           "fallback": "WebFetch + parse manually"
         }
       ],
       "optional": [
-        {
-          "name": "find-keywords",
-          "used_by": ["market-analyst"],
-          "purpose": "Demand-side validation — search-volume signal for the segment",
-          "fallback": "skip — most DD doesn't need keyword landscape"
-        },
         {
           "name": "anthropic-skills:xlsx",
           "used_by": ["financial-analyst", "customer-health-analyst"],
@@ -60,7 +37,7 @@
         },
         {
           "name": "anthropic-skills:pdf",
-          "used_by": ["financial-analyst", "ip-contracts-reviewer", "investment-thesis-author"],
+          "used_by": ["ip-contracts-reviewer", "investment-thesis-author"],
           "purpose": "Parse audited financials (PDF), contract PDFs (MSAs, DPAs), produce memo PDF deliverables",
           "fallback": "OCR + manual paste (very token-expensive, lossy)",
           "note": "Bundled with Anthropic skill pack"
@@ -77,53 +54,29 @@
     "full": {
       "required": [
         {
-          "name": "humanize",
-          "used_by": ["partnerships-lead", "community-manager", "stakeholder-communicator", "whimsy-injector"],
-          "purpose": "Bypasses AI-detection signals on outbound public content. **Pipeline-blocking** for partnerships-lead (outreach + co-launch comms) and community-manager (every published community post + moderation). Recommended for stakeholder-communicator + whimsy-injector (graceful fallback).",
-          "fallback": "**No fallback for partnerships-lead + community-manager** — role returns status:blocked. Other roles degrade with manual humanization."
-        },
-        {
-          "name": "humanize-ai-text",
-          "used_by": ["customer-success-manager", "community-manager", "stakeholder-communicator", "documentation-agent", "incident-responder"],
-          "purpose": "Reduces AI-detection patterns in personal communications. **Pipeline-blocking** for CSM (renewal/expansion/at-risk sequences) and community-manager (ambassador program copy). Recommended for stakeholder-communicator (release comms), documentation-agent (end-user docs), incident-responder (customer status updates).",
-          "fallback": "**No fallback for CSM + community-manager** — role returns status:blocked. Other roles degrade with manual humanization."
-        },
-        {
-          "name": "persona-customer-support",
-          "used_by": ["customer-success-manager", "community-manager", "product-marketer", "ux-designer", "ux-researcher"],
-          "purpose": "Customer-management framework. **Pipeline-blocking** for CSM (health framework + onboarding triage). Used non-blocking by community-manager (moderation), product-marketer (ICP), ux-designer + ux-researcher (persona constraints from real support).",
-          "fallback": "**No fallback for CSM** — fails QA. Graceful fallback for other roles."
-        },
-        {
-          "name": "research-synthesis",
-          "used_by": ["customer-success-manager", "community-manager", "ux-designer", "ux-researcher", "business-analyst", "product-manager"],
-          "purpose": "Synthesize raw research into themes + segment patterns. **Pipeline-blocking** for CSM (VoC theme extraction). Recommended for ux-researcher (primary research synthesis), business-analyst (requirements from research), product-manager (prioritization from research signals), community-manager (community VoC), ux-designer (research before flow design).",
-          "fallback": "**No fallback for CSM** — fails QA on theme density. Graceful fallback for other roles."
-        },
-        {
           "name": "idea-refine",
-          "used_by": ["partnerships-lead", "ux-designer", "ui-designer", "product-marketer", "product-manager", "product-ba", "cto-architect", "solution-architect"],
-          "purpose": "Divergent → convergent narrowing. **Pipeline-blocking** for partnerships-lead (thesis convergence audit trail). Recommended across 7 other roles for greenfield decisions where multiple valid options exist.",
+          "used_by": ["partnerships-lead", "ux-designer", "product-ba", "cto-architect", "solution-architect"],
+          "purpose": "Divergent → convergent narrowing with an audit trail. Blocking for partnerships-lead (partnership thesis).",
           "fallback": "**No fallback for partnerships-lead** — fails QA on convergence rigor. Graceful fallback for other roles."
         }
       ],
       "recommended": [
         {
+          "name": "research-synthesis",
+          "used_by": ["ux-designer", "business-analyst"],
+          "purpose": "Synthesize raw research into themes + segment patterns. **Pipeline-blocking** for CSM (VoC theme extraction). Recommended for ux-researcher (primary research synthesis), business-analyst (requirements from research), product-manager (prioritization from research signals), community-manager (community VoC), ux-designer (research before flow design).",
+          "fallback": "**No fallback for CSM** — fails QA on theme density. Graceful fallback for other roles."
+        },
+        {
           "name": "competitor-analysis",
-          "used_by": ["discovery-research", "product-manager", "ux-designer", "ui-designer", "product-marketer", "growth-marketer", "customer-success-manager", "partnerships-lead", "community-manager"],
-          "purpose": "SWOT + positioning + differentiation analysis. Used by 9 roles across the full pipeline — install once, used many times.",
+          "used_by": ["discovery-research", "product-manager", "ux-designer", "ux-researcher", "ui-designer", "product-marketer", "growth-marketer", "partnerships-lead"],
+          "purpose": "SWOT + positioning + differentiation analysis.",
           "fallback": "WebSearch + manual analysis (acceptable but slower and less structured)"
         },
         {
-          "name": "tavily-research",
-          "used_by": ["discovery-research", "product-manager", "ux-designer", "product-marketer", "growth-marketer", "customer-success-manager", "partnerships-lead", "community-manager", "legal-compliance-checker"],
-          "purpose": "Multi-source cited research. Used by 9 roles for research with citations. Critical for legal-compliance-checker (2026 regulation changes quarterly).",
-          "fallback": "WebFetch + manual triangulation (10× token cost)"
-        },
-        {
           "name": "documentation-and-adrs",
-          "used_by": ["cto-architect", "solution-architect", "cto-tech-lead", "devops-platform", "data-schema-reviewer", "ai-engineer", "ui-designer", "product-ba", "business-analyst", "release-docs", "documentation-agent", "chaos-engineer", "legal-compliance-checker", "incident-responder"],
-          "purpose": "ADR-grade decision records + runbook structure + README patterns + changelog conventions. Used by 14 roles — the canonical documentation pattern across the pipeline.",
+          "used_by": ["cto-architect", "solution-architect", "cto-tech-lead", "devops-platform", "data-schema-reviewer", "ai-engineer", "product-ba", "business-analyst", "release-docs", "documentation-agent", "chaos-engineer", "legal-compliance-checker", "incident-responder"],
+          "purpose": "ADR-grade decision records + runbook structure + README patterns + changelog conventions.",
           "fallback": "Manual decision-record writing (acceptable but inconsistent structure across team)"
         },
         {
@@ -140,25 +93,19 @@
         },
         {
           "name": "data-storyteller",
-          "used_by": ["customer-success-manager", "partnerships-lead", "community-manager", "growth-marketer", "performance-reviewer"],
-          "purpose": "Executive-ready narrative reports + cohort analysis + charts. Used by 5 roles producing exec-level dashboards.",
+          "used_by": ["partnerships-lead", "performance-reviewer"],
+          "purpose": "Executive-ready narrative reports + cohort analysis + charts.",
           "fallback": "Raw markdown tables (loses narrative + escalation framing)"
         },
         {
-          "name": "copywriter",
-          "used_by": ["product-marketer", "growth-marketer", "customer-success-manager", "partnerships-lead", "community-manager", "stakeholder-communicator", "whimsy-injector"],
-          "purpose": "Compelling marketing / product / community copy. Used by 7 communication-facing roles.",
-          "fallback": "Manual copywriting (acceptable, less converting)"
-        },
-        {
           "name": "spec-driven-development",
-          "used_by": ["cto-architect", "solution-architect", "product-ba", "business-analyst", "product-manager"],
+          "used_by": ["solution-architect", "product-ba", "business-analyst"],
           "purpose": "Forces specification before development. Used by 5 strategic + architecture roles to prevent scope drift.",
           "fallback": "Freeform requirements (drifts into wishlist mode)"
         },
         {
           "name": "planning-and-task-breakdown",
-          "used_by": ["solution-architect", "delivery-manager", "product-ba", "business-analyst", "product-manager"],
+          "used_by": ["solution-architect", "delivery-manager", "product-ba", "business-analyst"],
           "purpose": "Ordered tasks with acceptance criteria + dependency mapping. Used by 5 planning-side roles.",
           "fallback": "Wishlist ordering (unestimable scope)"
         },
@@ -170,13 +117,13 @@
         },
         {
           "name": "frontend-ui-engineering",
-          "used_by": ["ui-designer", "frontend-engineer", "accessibility-reviewer", "whimsy-injector"],
+          "used_by": ["accessibility-reviewer", "whimsy-injector"],
           "purpose": "Production-quality UI patterns + design-system adherence + anti-AI-aesthetic principles. Used by 4 UI-touching roles.",
           "fallback": "Manual reference (less coherent system; generic AI aesthetic)"
         },
         {
           "name": "brief",
-          "used_by": ["product-marketer", "growth-marketer", "partnerships-lead", "community-manager"],
+          "used_by": ["partnerships-lead"],
           "purpose": "Editor-ready content brief structure. Used by 4 content-producing roles.",
           "fallback": "Manual brief composition (less structured)"
         }
@@ -190,13 +137,13 @@
         },
         {
           "name": "incremental-implementation",
-          "used_by": ["backend-engineer", "frontend-engineer", "delivery-manager"],
+          "used_by": ["backend-engineer", "delivery-manager"],
           "purpose": "Atomic task structure with verification between steps; prevents big-bang delivery failures.",
           "fallback": "Big-bang implementation (acceptable for small changes)"
         },
         {
           "name": "api-and-interface-design",
-          "used_by": ["backend-engineer", "ui-designer", "cto-architect", "solution-architect", "partnerships-lead"],
+          "used_by": ["backend-engineer", "cto-architect", "solution-architect", "partnerships-lead"],
           "purpose": "Stable interfaces hard to misuse; composition-over-configuration; type contracts at boundaries.",
           "fallback": "Ad-hoc interface design (leaky abstractions)"
         },
@@ -285,44 +232,20 @@
           "fallback": "Manual research per pattern (high token cost)"
         },
         {
-          "name": "seo-audit",
-          "used_by": ["growth-marketer"],
-          "purpose": "Technical SEO baseline audit + issue prioritization.",
-          "fallback": "Manual technical SEO audit (slow, error-prone)"
-        },
-        {
-          "name": "seo-geo",
-          "used_by": ["growth-marketer"],
-          "purpose": "Generative Engine Optimization — compound SEO + AEO across regions + engines.",
-          "fallback": "Run classical SEO + AEO separately"
-        },
-        {
-          "name": "find-keywords",
-          "used_by": ["growth-marketer"],
-          "purpose": "Prioritized keyword list with demand + intent mapping. Same skill optionally used by audit-dd market-analyst.",
-          "fallback": "Manual keyword brainstorm + intuition"
-        },
-        {
-          "name": "programmatic-seo",
-          "used_by": ["growth-marketer"],
-          "purpose": "Template-driven page generation for 100s/1000s of pages.",
-          "fallback": "Manual page-by-page (doesn't scale)"
-        },
-        {
           "name": "backlink-analyzer",
-          "used_by": ["growth-marketer", "partnerships-lead"],
+          "used_by": ["partnerships-lead"],
           "purpose": "Authority gap analysis vs competitors. Used by growth-marketer (digital PR strategy) and partnerships-lead (content/SEO partner scoring, conditional).",
           "fallback": "Manual backlink audit via third-party tools"
         },
         {
           "name": "social-media-posts",
-          "used_by": ["growth-marketer", "partnerships-lead", "community-manager"],
+          "used_by": ["partnerships-lead"],
           "purpose": "Platform-specific content (LinkedIn / Twitter / Reddit / Facebook / Instagram) with hooks + character limits + hashtag strategy.",
           "fallback": "Manual platform-by-platform composition"
         },
         {
           "name": "image-generation",
-          "used_by": ["ui-designer", "community-manager", "whimsy-injector"],
+          "used_by": ["whimsy-injector"],
           "purpose": "Reference visuals — custom iconography (ui-designer), ambassador badges + event banners + reaction visuals (community-manager), micro-visuals (whimsy-injector).",
           "fallback": "Source from existing libraries; commission custom separately"
         },
@@ -343,12 +266,6 @@
           "used_by": ["recon"],
           "purpose": "Structured extraction from the landing page(s) and platform screens during grounding.",
           "fallback": "WebFetch + manual capture"
-        },
-        {
-          "name": "tavily-research",
-          "used_by": ["usecase-miner"],
-          "purpose": "Cited research on how comparable products frame the same JTBD (optional context for use-case mining).",
-          "fallback": "WebSearch + manual triangulation"
         }
       ]
     }

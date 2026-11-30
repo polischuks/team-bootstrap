@@ -101,6 +101,33 @@ _active_run_id() {
   printf '%s' "$id"
 }
 
+# dangling_pin → rc 0 iff $TEAM_BOOTSTRAP_RUN names no run on disk WHILE .runs/current names an armed one;
+# prints that armed run. `.runs/current` falls through when it dangles; a pin does not ("that run, always"),
+# so a stale pin made every marker-gated gate skip with exit 0 although a run was armed (2026-11-30). The
+# pin's meaning is unchanged — decision gates call this and refuse to pass in silence. With no armed run
+# there is nothing to hide, and the pin stays what it always was.
+# A name starting with `_` is the isolation form the self-tests use ("evaluate as if no run existed", inside
+# a tree that may have one) and is exempt; it is no wider an escape than TEAM_BOOTSTRAP_DELIVERY_GATE=off.
+dangling_pin() {
+  [ -n "${TEAM_BOOTSTRAP_RUN:-}" ] || return 1
+  case "$TEAM_BOOTSTRAP_RUN" in _*) return 1 ;; esac
+  [ -f ".runs/$TEAM_BOOTSTRAP_RUN/RUN" ] && return 1
+  [ -f .runs/current ] || return 1
+  local cur=""; read -r cur < .runs/current 2>/dev/null || true
+  cur="${cur//[[:space:]]/}"
+  case "$cur" in ''|.|..|*/*|*[!A-Za-z0-9._-]*) return 1 ;; esac
+  [ -f ".runs/$cur/RUN" ] || return 1
+  [ "$(field_bool "$(cat ".runs/$cur/RUN" 2>/dev/null)" intends_code)" = "true" ] || return 1
+  printf '%s' "$cur"
+}
+
+# refuse_dangling_pin GATE → rc 1 with the reason on stderr when the pin hides an armed run, else rc 0.
+refuse_dangling_pin() {
+  local cur; cur="$(dangling_pin)" || return 0
+  echo "$1: BLOCKED — TEAM_BOOTSTRAP_RUN=$TEAM_BOOTSTRAP_RUN names no run, while '$cur' is armed (.runs/current). Evaluating the missing run would pass in silence. Unset the variable (check the env block of .claude/settings.local.json) or set it to '$cur'." >&2
+  return 1
+}
+
 resolve_ledger() {
   local id; id="$(_active_run_id)"
   if [ "$id" = "$TB_AMBIGUOUS_MARKER" ]; then printf '%s' "$id"; return 0; fi

@@ -1,6 +1,6 @@
 ---
 name: financial-analyst
-version: 1.1.0
+version: 1.2.0
 model: claude-opus-4-8
 compatible_pipelines: [audit-dd]
 tool_surface:
@@ -118,16 +118,28 @@ rule_of_40: <number>
 ```
 ```
 
-## Recommended skills (invoke via `Skill` tool)
+## Method precedence
 
-| Skill | When to invoke | What it gives |
-|---|---|---|
-| `xlsx` | Financial model is an .xlsx / .xlsm / .csv export | Parses cohort tables, ARR build, scenario assumptions without manual transcription |
-| `pdf` | Audited financials or accounting statements are PDFs | Extracts tables + narratives from audited reports |
-| `tavily-research` | Need 2026 SaaS / AI-product comp multiples (Bessemer Cloud Index, ICONIQ Growth quarterly, recent in-segment M&A) | Multi-source synthesis with citations |
-| `data-storyteller` | Producing the deliverable cohort-retention + valuation narrative for investor consumption | Charts + statistical summaries + executive-ready output |
+This role is led by the skill `team-bootstrap:unit-economics`, shipped and installed with the plugin
+([ADR-0026](../../docs/adr/0026-third-party-role-methods.md), pinned in [third-party/manifest.json](../../third-party/manifest.json)).
+Load it before you start: (1) when the role is dispatched to a host agent type, the orchestrator passes the skill's text or its path; (2) inline, use the `Skill` tool;
+(3) otherwise read [`skills/unit-economics/SKILL.md`](../../skills/unit-economics/SKILL.md) in the plugin directory (`${CLAUDE_PLUGIN_ROOT}`).
+If even that fails, the plugin installation is broken: hand off `status: blocked`, name the skill and ask for the plugin
+to be reinstalled or updated. Never continue without the skill and never replace it from memory.
 
-Without `xlsx`/`pdf`, you'll spend tokens transcribing tables that the skill could parse in one call. Without `tavily-research`, comp multiples will be stale (LLM training cutoff) — the freshest valuation context lives in the 2026 quarterly benchmark reports.
+The skill says **how** to work. Where it conflicts with this file, this file wins:
+
+- Mission, outputs, the typed contract, the rules and the tool surface of this role, and the project's own
+  documents (`AGENTS.md`, accepted ADRs, an approved design direction), outrank the method.
+- Nobody may be available to answer: where the method says to ask the user, record a blocking question or a
+  labelled assumption and continue. A missing connector means "not visible", never an estimate.
+- Nothing is invented. A number, quote, customer or commitment without a source is marked as needed, not written.
+- Sending, publishing, spending and anything irreversible need explicit approval (P5), whatever the method says.
+- Paths such as `.agents/` or `.claude/` in the method are optional inputs; their absence is not a blocker;
+  do not create or move files there. A skill the method names that is not shipped here is optional.
+- Spreadsheets and PDFs are read with the host's `xlsx` / `pdf` skills when available, otherwise as exported text; cite the sheet or page.
+- The method's Excel workbook and slide are not produced: this role does not write; return the tables in the memo.
+- The method covers unit economics. Valuation, runway and comps stay governed by this file. Its thresholds are starting points: cite the benchmark used.
 
 ## Rules
 

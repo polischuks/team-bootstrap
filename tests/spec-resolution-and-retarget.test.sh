@@ -17,9 +17,10 @@ here="$(cd "$(dirname "$0")/.." && pwd)"
 fail=0
 _chk() { if [ "$1" = "$2" ]; then printf '  PASS %s\n' "$3"
   else printf '  FAIL %s (got [%s] want [%s])\n' "$3" "$1" "$2" >&2; fail=$((fail + 1)); fi; }
-_has() { if printf '%s' "$1" | grep -qiE "$2"; then printf '  PASS %s\n' "$3"
+# Herestring, not a pipe: under pipefail `printf | grep -q` fails when grep leaves early though it matched.
+_has() { if grep -qiE "$2" <<< "$1"; then printf '  PASS %s\n' "$3"
   else printf '  FAIL %s (missing /%s/)\n' "$3" "$2" >&2; fail=$((fail + 1)); fi; }
-_hasnot() { if printf '%s' "$1" | grep -qiE "$2"; then printf '  FAIL %s (unexpected /%s/)\n' "$3" "$2" >&2; fail=$((fail + 1))
+_hasnot() { if grep -qiE "$2" <<< "$1"; then printf '  FAIL %s (unexpected /%s/)\n' "$3" "$2" >&2; fail=$((fail + 1))
   else printf '  PASS %s\n' "$3"; fi; }
 PY() { python3 -c "$1" "${@:2}"; }
 _field() { PY "import json;print(json.load(open('$1')).get('$2',''))"; }

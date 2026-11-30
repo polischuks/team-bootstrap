@@ -32,6 +32,9 @@ Run a pipeline entirely inside Claude by:
 - Initialize shared blackboard (run document) with metadata, spec, stack vector, AGENTS.md hash ([shared-blackboard.md](shared-blackboard.md)).
 - Open the run-level OpenTelemetry span ([tracing.md](tracing.md)).
 
+- **Skills first (ADR-0026):** run `bin/install-skills.sh <pipeline>`; exit 1 stops the run. This covers pipelines that do
+  not go through `/deliver` (`audit-dd`, `l2p`, `incident`).
+
 ### Step 0.5 — Input guardrail (gate before fan-out)
 
 Run the **input guardrail** once, before the pipeline fans out ([guardrails.md](guardrails.md#input-guardrail-front-of-run)). A single cheap check screens the spec for injection/integrity, scope, and feasibility — it does not attempt the work. Verdict:

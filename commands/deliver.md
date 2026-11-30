@@ -67,6 +67,13 @@ Running the declared `Build:` after `Prepare:` provisions the dists so a workspa
 before the first test. Repos with no `Build:` are unaffected. (The command is read via `_build_cmd`, the
 one reader of the project's build command, mirroring `_test_cmd`.)
 
+**Skills before the pipeline (ADR-0026).** Run `${CLAUDE_PLUGIN_ROOT}/bin/install-skills.sh <pipeline>` here. It
+verifies the skills shipped with the plugin and **installs** every missing skill the pipeline names, from a pinned
+commit with per-file hashes. Exit 0: go on. Exit 1 (a required or shipped skill is missing or
+broken, or a download was not the reviewed text): **STOP** and surface the printed lines. Exit 2 (only recommended or
+optional skills could not be installed, e.g. offline): surface the names, record them in the run document, then go on.
+Exit 64: the pipeline name is wrong. A broken **shipped** skill is repaired by reinstalling or updating the plugin.
+
 **Base the delivery worktree on the run's intended base branch, not the ambient `main`** (issue #115). Cut
 (or verify) the delivery worktree from the branch the milestone actually targets — resolved by
 `resolve_base_branch`: a declared `base_branch` in `feature.json`, else a `BaseBranch:` line in
@@ -196,7 +203,7 @@ generate them. Do not present a produced-by-speckit artifact as automatic when t
    tasks touch (unfamiliar tech, security-/data-sensitive, external vendor/SDK, new pattern), dispatch
    `discovery-research` as a clean-context subagent to produce a **best-practices brief** (once per
    domain, cached on the blackboard) so builders implement against current practice, not stale
-   memory. Skip familiar/in-house domains and **log the skip**. Use `tavily-research` and distill —
+   memory. Skip familiar/in-house domains and **log the skip**. Research with citations and distill —
    ~5–15K tokens per domain ([../references/best-practices-research.md](../references/best-practices-research.md)).
    **Pull, don't front-load:** produce a domain's brief when the first batch touching it fires in
    Phase B — not all briefs here before any delivery. Front-loading 100% of analysis before 0% of
