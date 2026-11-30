@@ -125,12 +125,17 @@ ws2_dedup
 # live instance is check-completeness --final's `printf "$files" | _ac_in_tests` (fires
 # only when $files > the 64KB pipe buffer, i.e. big repos). Fix: feed via herestring.
 # ---------------------------------------------------------------------------
+# GitHub runners start steps with SIGPIPE ignored, and a shell cannot restore a signal ignored at entry, so
+# the demonstrated 141 is unreachable there. Run the demonstration with the default disposition.
+_sigpipe_default() { python3 -c 'import os,signal,sys; signal.signal(signal.SIGPIPE, signal.SIG_DFL); os.execvp(sys.argv[1], sys.argv[1:])' "$@"; }
 ws3_sigpipe() {
   # Demonstrate the class is real (documents WHY the fix matters), then pin the fix.
   _consumer() { while IFS= read -r x; do [ "$x" = "1" ] && return 0; done; return 1; }
   local big; big="$(seq 1 20000)"   # ~115KB > 64KB pipe buffer → forces the SIGPIPE
   local piped herestr
-  ( set -o pipefail; printf '%s\n' "$big" | _consumer ); piped=$?
+  _sigpipe_default bash -c 'set -o pipefail
+    _consumer() { while IFS= read -r x; do [ "$x" = "1" ] && return 0; done; return 1; }
+    big="$(seq 1 20000)"; printf "%s\n" "$big" | _consumer'; piped=$?
   ( set -o pipefail; _consumer <<< "$big" ); herestr=$?
   _chk "$piped" "141" "AC-3a the pipe pattern DOES 141 under pipefail (the bug class is real)"
   _chk "$herestr" "0" "AC-3a the herestring pattern is SIGPIPE-free (rc 0, the fix)"
