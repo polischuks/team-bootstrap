@@ -2,9 +2,9 @@
 
 All notable changes to team-bootstrap. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.1.0] — 2026-11-30
 
-**Third-party methods lead 17 roles** per the owner's role→skill map
+**Third-party methods lead 17 roles.** MINOR — role behaviour changes, handoff contracts do not. Per the owner's role→skill map
 ([ADR-0026](docs/adr/0026-third-party-role-methods.md)).
 
 - **Replaced method, same contract:** `ui-designer`, `frontend-engineer`, `product-marketer`, `growth-marketer`,
