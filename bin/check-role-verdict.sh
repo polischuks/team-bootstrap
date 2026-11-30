@@ -503,6 +503,7 @@ case "${1:-}" in
           if [ -n "${1:-}" ]; then
             cd "$1" 2>/dev/null || { echo "check-role-verdict: bad project dir '$1'" >&2; exit 64; }
           fi
+          refuse_dangling_pin check-role-verdict || exit 1
           _gate_mode; exit $? ;;
   # --fields ROLE|SLUG (#88): print the verdict fields the role's own schema requires, WITHOUT needing a
   # verdict — the upfront lookup that removes the discover-by-rejection round-trip. Accepts a dispatch

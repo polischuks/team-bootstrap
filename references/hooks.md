@@ -31,9 +31,13 @@ Two more hooks make the delivery-occurred gate ([enforcement.md](enforcement.md)
   prompt invokes `/deliver` (an `mvp`/`full` pipeline + a spec path), it writes the run marker
   (`intends_code:true`, `baseline_sha`) **before any Skill/tool runs**. This makes "a delivery run is
   active" a harness-owned machine fact, so an orchestrator that skips the batch protocol cannot make the
-  gate no-op (the marker exists regardless). It detects the invocation by scanning the whole stdin
-  payload, so it is agnostic to the exact prompt-field name, and it always exits 0 (never blocks a
-  prompt). On any non-`/deliver` prompt it no-ops.
+  gate no-op (the marker exists regardless). It reads the command from the **start of the prompt** (or
+  the host's expanded `<command-name>` form): a mention in a sentence, a quoted report, a notification or another
+  payload field never arms a run. The same script on `PreToolUse[Skill]` arms when the model invokes the skill
+  itself. It always exits 0 (never blocks a prompt); on anything else it no-ops.
+- **A pin that names no run** (`TEAM_BOOTSTRAP_RUN`) is refused by `verify-batch`, `check-delivery`,
+  `check-role-dispatch`, `check-review-ack` and `check-role-verdict --gate` while `.runs/current` names an armed
+  run; the Stop hook judges the armed run. Names starting with `_` are the self-tests' isolation form.
 - **`Stop` → [`../bin/delivery-stop-hook.sh`](../bin/delivery-stop-hook.sh)** — while a marked run still
   has a `kind:code` batch announced-but-unclosed (or has delivered no code), it **blocks completion
   (exit 2)** with an actionable message; it allows the stop (exit 0) once all code batches are closed or

@@ -2,6 +2,13 @@
 
 All notable changes to team-bootstrap. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- **Fixed — phantom runs:** a delivery run is armed only by the command at the start of the prompt or by the model
+  invoking the skill (`PreToolUse[Skill]`), no longer by any text that mentions it.
+- **Fixed — silent gates:** a `TEAM_BOOTSTRAP_RUN` that names no run no longer makes the gates pass while another run
+  is armed.
+
 ## [4.0.0] — 2026-09-13
 
 **Roles are first-class agents (agent-is-source).** MAJOR — the delivery cast is now 37 self-contained

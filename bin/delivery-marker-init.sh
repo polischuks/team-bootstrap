@@ -36,7 +36,15 @@ set -uo pipefail
 . "$(cd "$(dirname "$0")" && pwd)/delivery-lib.sh"
 
 _json_esc() { json_esc "$1"; }
-_emit_ctx() { emit_hook_context UserPromptSubmit "$1"; }
+_EVENT=UserPromptSubmit
+_emit_ctx() {
+  local t="$1"
+  # A pin that names another run hides the one just armed from every gate. Say so where it is read.
+  if [ -n "${TEAM_BOOTSTRAP_RUN:-}" ] && [ -n "${run:-}" ] && [ "$TEAM_BOOTSTRAP_RUN" != "$run" ]; then
+    t="$t The environment pins TEAM_BOOTSTRAP_RUN=$(_json_esc "$TEAM_BOOTSTRAP_RUN"), which is not this run: gates and recorders in this session resolve the pinned name instead of $run."
+  fi
+  emit_hook_context "$_EVENT" "$t"
+}
 
 # _spec_ref_in_git PATH → echo the short ref (HEAD, or a branch name) that CONTAINS PATH as a blob, or
 # nothing. Issue #105: `spec_present` is on-disk truth, but a spec that exists on a git branch and is not
@@ -81,16 +89,54 @@ _retarget_feature_json() {
 payload="$(cat 2>/dev/null || true)"
 [ -n "$payload" ] || exit 0
 
-# Arm on ANY team-bootstrap delivery invocation — not just /deliver. Two entry points ship
-# code and must be guarded equally:
-#   - the orchestrated command:  /team-bootstrap:deliver <pipeline> …   (signature: :deliver)
-#   - a direct pipeline run:      /team-bootstrap:team-bootstrap <pipeline> …  (any /team-bootstrap: cmd)
-# Reliable signature = a "/team-bootstrap:" slash command, or a bare /deliver (back-compat).
+# Arm on ANY team-bootstrap delivery INVOCATION — never on a mention. Entry points that ship code:
+#   - the orchestrated command:  /team-bootstrap:deliver <pipeline> …  (or a bare /deliver, back-compat)
+#   - a direct pipeline run:     /team-bootstrap:team-bootstrap <pipeline> …  (any /team-bootstrap: cmd)
+#   - the model calling the skill itself (PreToolUse[Skill]): no prompt carries the command then.
+#
+# It used to grep the whole payload, so a subagent's report quoting the command, or a sentence about it,
+# armed a phantom run and re-pointed .runs/current (observed twice on 2026-11-30). A slash command is the
+# START of the prompt — that is what the host treats as one — so the command is read from there, and the
+# rest of the payload (cwd, other fields, quoted text further down) is never consulted.
+#
+# _command → the invocation as one text "/<command> <args>", or empty. python3 decodes the JSON envelope;
+# a raw payload (no envelope) is the prompt itself. No python3 ⇒ a conservative sed on the prompt field.
+_command() {
+  if command -v python3 >/dev/null 2>&1; then
+    python3 -c '
+import json, re, sys
+raw = sys.stdin.read()
+text = raw
+if raw.lstrip().startswith("{"):
+    try: d = json.loads(raw)
+    except Exception: sys.exit(0)
+    if not isinstance(d, dict): sys.exit(0)
+    if d.get("hook_event_name") == "PreToolUse":
+        i = d.get("tool_input") or {}
+        if d.get("tool_name") != "Skill" or not isinstance(i, dict): sys.exit(0)
+        s = str(i.get("skill") or "").lstrip("/")
+        if not re.fullmatch(r"(team-bootstrap:)?(commands:)?deliver", s) and s != "team-bootstrap:team-bootstrap": sys.exit(0)
+        print("PreToolUse"); print("/" + s + " " + str(i.get("args") or "")); sys.exit(0)
+    text = d.get("prompt")
+    if not isinstance(text, str): sys.exit(0)
+t = text.lstrip()
+# the form the host expands a slash command into
+m = re.match(r"(?:<command-message>[^<]*</command-message>\s*)?<command-name>\s*/?([^<\s]+)\s*</command-name>(?:\s*<command-message>[^<]*</command-message>)?(?:\s*<command-args>(.*?)</command-args>)?", t, re.S)
+if m: t = "/" + m.group(1) + " " + (m.group(2) or "")
+if re.match(r"/(?:team-bootstrap:[A-Za-z0-9_:-]+|deliver)(?=\s|$)", t): print("UserPromptSubmit"); print(t)
+' 2>/dev/null
+  else
+    local t="$payload"
+    case "$payload" in [[:space:]]*{*|{*) t="$(printf '%s' "$payload" | sed -nE 's/.*"prompt"[[:space:]]*:[[:space:]]*"((\\.|[^"\\])*)".*/\1/p' | head -1)" ;; esac
+    t="$(printf '%s' "$t" | sed -E 's/^([[:space:]]|\\[nrt])+//')"
+    printf '%s' "$t" | grep -qE '^/(team-bootstrap:[A-Za-z0-9_:-]+|deliver)([[:space:]]|\\|$)' && printf 'UserPromptSubmit\n%s' "$t"
+  fi
+}
+cmd="$(printf '%s' "$payload" | _command || true)"
+[ -n "$cmd" ] || exit 0
+_EVENT="${cmd%%$'\n'*}"; payload="${cmd#*$'\n'}"
 is_deliver=0
-printf '%s' "$payload" | grep -qE 'commands:deliver|:deliver|(^|[^A-Za-z])/deliver([^A-Za-z]|$)' && is_deliver=1
-if [ "$is_deliver" -eq 0 ]; then
-  printf '%s' "$payload" | grep -qE '(^|[^A-Za-z])/team-bootstrap:' || exit 0
-fi
+case "${payload%%[[:space:]]*}" in /deliver|/team-bootstrap:deliver|/team-bootstrap:commands:deliver) is_deliver=1 ;; esac
 
 # Derive the run name + feature from a specs/<slug>[/…] path in the prompt; else a stable fallback.
 # The trailing path is OPTIONAL: `/deliver full specs/<slug>` (a bare directory, no /spec.md) must still
@@ -117,7 +163,7 @@ spec="$(printf '%s' "$payload" | grep -oE 'specs/[A-Za-z0-9._-]+(/[A-Za-z0-9._/-
 # from the spec. Analysis pipelines (audit/audit-dd/l2p) still never arm a code run — their first token
 # is not one of the three code tiers, so `pipeline` stays empty and a non-/deliver invocation exits.
 _first_arg="$(printf '%s' "$payload" \
-  | grep -oE '(/deliver|:deliver|/team-bootstrap:[A-Za-z0-9_-]+)[[:space:]]+[^[:space:]]+' \
+  | grep -oE '^(/deliver|/team-bootstrap:[A-Za-z0-9_:-]+)[[:space:]]+[^[:space:]]+' \
   | head -1 | sed -E 's#^.*[[:space:]]+##')"
 pipeline=""
 tier_source="operator"

@@ -37,7 +37,8 @@ credentials and repository. But the plugin is **not** inert markdown: it ships
 
 | Hook event | Script(s) | Effect |
 | --- | --- | --- |
-| `UserPromptSubmit` | `delivery-marker-init.sh` | arms/updates the run marker; injects context |
+| `UserPromptSubmit` | `delivery-marker-init.sh` | arms/updates the run marker when the prompt **is** the delivery command (never on a mention); injects context |
+| `PreToolUse[Skill]` | `delivery-marker-init.sh` | the same when the model invokes the deliver skill itself |
 | `UserPromptExpansion` | `judge-tier.sh` + a `type: agent` handler | may invoke a model to size the milestone |
 | `SessionStart` | `session-context.sh` | injects the constitution and invariants as context |
 | `PreToolUse[Agent\|Task]` | `record-dispatch.sh` | records role dispatches; rewrites the dispatch prompt via `updatedInput` |

@@ -428,4 +428,5 @@ esac
 
 root="${1:-.}"
 cd "$root" 2>/dev/null || { echo "check-review-ack: bad dir '$root'" >&2; exit 64; }
+refuse_dangling_pin check-review-ack || exit 1
 if _evaluate; then exit 0; else exit 1; fi

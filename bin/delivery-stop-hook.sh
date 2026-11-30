@@ -185,6 +185,11 @@ fi
 [ "${TEAM_BOOTSTRAP_DELIVERY_GATE:-on}" = "off" ] && exit 0
 cat >/dev/null 2>&1 || true   # drain the Stop payload (unused)
 
+# A pin that names no run must not turn this hook off while a run is armed: judge the armed run and say so.
+if _pinned="$(dangling_pin)"; then
+  echo "delivery-stop-hook: TEAM_BOOTSTRAP_RUN=$TEAM_BOOTSTRAP_RUN names no run — judging the armed run '$_pinned' instead." >&2
+  TEAM_BOOTSTRAP_RUN="$_pinned"; export TEAM_BOOTSTRAP_RUN
+fi
 marker="$(resolve_marker)"
 # D4 (spec 021 AC-10) — an AMBIGUOUS resolution is not "no run": two .runs/*/RUN tied on mtime with no
 # .runs/current. It reaches here as the sentinel, for which [ -f ] is false, so the plain no-run check
