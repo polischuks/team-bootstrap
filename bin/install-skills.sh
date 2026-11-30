@@ -153,6 +153,14 @@ def adapt(entry, rel, b):
             t = t[:k] + "\n> Modified by team-bootstrap (see skills-lock.json). " + entry.get("notice", "") + "\n" + t[k:]
     return t.encode("utf-8")
 
+def same_tree(a, b):
+    # every file we would have written must be there with the same bytes
+    for base, _, files in os.walk(a):
+        for f in files:
+            p = os.path.join(base, f); q = os.path.join(b, os.path.relpath(p, a))
+            if os.path.islink(q) or not os.path.isfile(q) or open(p, "rb").read() != open(q, "rb").read(): return False
+    return True
+
 def install(name, entry):
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name) or not re.fullmatch(r"[0-9a-f]{40}", entry["commit"]): raise ValueError("bad lock entry")
     for rel in entry["files"]:
@@ -172,7 +180,12 @@ def install(name, entry):
             pins = open(P(q["python_file"]), encoding="utf-8").read() if q.get("python_file") else "".join(x + "\n" for x in q.get("python", []))
             open(os.path.join(tmp, ".team-bootstrap-requires"), "w").write(pins)
         open(os.path.join(tmp, ".team-bootstrap-source"), "w").write(f"{entry['repo']}@{entry['commit']}\n")
-        os.chmod(tmp, 0o755); os.rename(tmp, os.path.join(dest, name))
+        os.chmod(tmp, 0o755)
+        try: os.rename(tmp, os.path.join(dest, name))
+        except OSError:
+            # another installer may have published it first; only the same reviewed bytes count as installed
+            if not same_tree(tmp, os.path.join(dest, name)): raise
+            shutil.rmtree(tmp, ignore_errors=True)
     except BaseException:
         shutil.rmtree(tmp, ignore_errors=True); raise
 

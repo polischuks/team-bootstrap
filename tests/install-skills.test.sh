@@ -129,6 +129,32 @@ mkdir -p "$T/h9/.claude/skills/statistical-analysis" "$T/h9/.claude/skills/data-
 out="$(HOME="$T/h9" "$here/bin/check-skills.sh" audit-dd 2>/dev/null || true)"; printf '%s' "$out" | grep 'data-storyteller' | grep -q 'installed'; _c $? "check-skills accepts the licensed substitutes"
 "$here/bin/check-skills.sh" bogus >/dev/null 2>&1; [ $? -eq 64 ]; _c $? "check-skills refuses an unknown pipeline"
 
+echo "two installers at once:"
+# a deterministic rival: it publishes the same destination right before this installer's rename
+W="$T/rival"; mkdir -p "$W"
+cat > "$W/sitecustomize.py" <<'PY'
+import os, shutil
+_r, _m = os.rename, os.environ.get("TB_RIVAL", "")
+def rename(a, b):
+    if _m and os.path.basename(b) == "alpha" and os.path.basename(a).startswith(".tb-"):
+        if _m == "junk": os.makedirs(os.path.join(b, "junk"))
+        else: shutil.copytree(a, b)
+        if _m == "other": open(os.path.join(b, "SKILL.md"), "a").write("other\n")
+    return _r(a, b)
+os.rename = rename
+PY
+printf -- '---\nname: alpha\n---\nA\n' > "$MIR/o/r/$SHA/skills/alpha/SKILL.md"; _lock; A="$H/.claude/skills/alpha"
+rival(){ HOME="$H" TB_RIVAL="$1" PYTHONPATH="$W" TEAM_BOOTSTRAP_SKILL_MIRROR="file://$MIR" "$P/bin/install-skills.sh" "${@:2}"; }
+rm -rf "$A"; out="$(rival same full 2>&1)"; rc=$?
+[ "$rc" -eq 2 ] && [ -f "$A/SKILL.md" ] && ! grep -q 'MISSING alpha' <<< "$out"; _c $? "a skill another installer published meanwhile is present, not missing (got $rc)"
+rm -rf "$A"; out="$(rival junk full 2>&1)"; rc=$?
+[ "$rc" -eq 1 ] && grep -q 'MISSING alpha' <<< "$out"; _c $? "a directory that is not the skill still blocks (got $rc)"
+rm -rf "$A"; out="$(rival other full 2>&1)"; rc=$?
+[ "$rc" -eq 1 ] && grep -q 'MISSING alpha' <<< "$out" && grep -q other "$A/SKILL.md"; _c $? "a published copy that differs from the reviewed text is not accepted, nor overwritten (got $rc)"
+rm -rf "$A"; rival same --adopt alpha >/dev/null 2>&1; rc=$?
+[ "$rc" -eq 0 ] && [ -f "$A/SKILL.md" ]; _c $? "--adopt accepts the same copy published meanwhile (got $rc)"
+! grep -q '^\.tb-' <<< "$(ls -A "$H/.claude/skills")"; _c $? "the loser of the race leaves nothing behind"
+
 echo "the real tree:"
 python3 - "$here" <<'PY'
 import json, re, sys
