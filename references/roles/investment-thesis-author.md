@@ -1,6 +1,6 @@
 ---
 name: investment-thesis-author
-version: 1.1.0
+version: 1.1.1
 model: claude-opus-4-8
 compatible_pipelines: [audit-dd]
 tool_surface:
@@ -199,8 +199,7 @@ probability_weighted_moic: <number>
 
 | Skill | When to invoke | What it gives |
 |---|---|---|
-| `data-storyteller` | Always — terminal synthesizer producing executive-ready output is exactly this skill's mission | Charts (scenario triangulation, risk ranking, comp table) + narrative prose + memo structure |
-| `tavily-research` | Last-call fact-check on comp set + recent in-segment rounds before finalizing the memo | Fresh citations — investor memos with stale comp data lose credibility instantly |
+| `data-storyteller` (when absent: `statistical-analysis` + `data-visualization`, installed in its place) | Always — terminal synthesizer producing executive-ready output is exactly this skill's mission | Charts (scenario triangulation, risk ranking, comp table) + narrative prose + memo structure |
 | `anthropic-skills:docx` | Producing the memo as a Word deliverable for the data room | Direct .docx generation with formatting / TOC / page numbers |
 | `anthropic-skills:pdf` | Producing the memo as PDF for board packs | Direct PDF generation |
 

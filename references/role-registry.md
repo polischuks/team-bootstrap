@@ -194,3 +194,29 @@ set plus the roles its own categories add. The widest realistic code batch today
 that also touches infra) reaches eight roles. `bin/delivery-metrics.sh` publishes the share of batches
 whose assigned set differs from the tier default — a value near zero means the selector does not
 discriminate and this table is decoration (ADR-0016, OQ-3).
+
+## Roles led by a third-party method (ADR-0026)
+
+The role keeps its identity, contract, rules and gates; the method is a skill shipped in `skills/` (an embedded
+agent text for `cto-architect` and `test-designer`), pinned and checked by `bin/check-third-party.sh`. `discovery-research` is led by the host's `deep-research` skill with a stated
+WebSearch fallback, so it has no embedded text.
+
+| Role | Method | Source | Licence |
+|---|---|---|---|
+| `product-marketer` | `copywriting` | coreyhaines31/marketingskills @ `2bf95edb4ebd` | MIT |
+| `product-marketer` | `product-marketing` | coreyhaines31/marketingskills @ `2bf95edb4ebd` | MIT |
+| `funnel-auditor` | `cro` | coreyhaines31/marketingskills @ `2bf95edb4ebd` | MIT |
+| `growth-marketer` | `customer-research` | coreyhaines31/marketingskills @ `2bf95edb4ebd` | MIT |
+| `market-analyst` | `competitor-profiling` | coreyhaines31/marketingskills @ `2bf95edb4ebd` | MIT |
+| `community-manager` | `community-marketing` | coreyhaines31/marketingskills @ `2bf95edb4ebd` | MIT |
+| `customer-success-manager` | `churn-prevention` | coreyhaines31/marketingskills @ `2bf95edb4ebd` | MIT |
+| `product-manager` | `write-spec` | anthropics/knowledge-work-plugins @ `5e504ae11498` | Apache-2.0 |
+| `ux-researcher` | `synthesize-research` | anthropics/knowledge-work-plugins @ `5e504ae11498` | Apache-2.0 |
+| `stakeholder-communicator` | `stakeholder-update` | anthropics/knowledge-work-plugins @ `5e504ae11498` | Apache-2.0 |
+| `incident-responder` | `incident-response` | anthropics/knowledge-work-plugins @ `5e504ae11498` | Apache-2.0 |
+| `customer-health-analyst` | `customer-health` | anthropics/knowledge-work-plugins @ `5e504ae11498` | Apache-2.0 |
+| `ui-designer` | `frontend-design` | anthropics/claude-plugins-official @ `0fbfda5a91f4` | Apache-2.0 |
+| `frontend-engineer` | `frontend-design` | anthropics/claude-plugins-official @ `0fbfda5a91f4` | Apache-2.0 |
+| `financial-analyst` | `unit-economics` | anthropics/financial-services @ `3e32c2287dcb` | Apache-2.0 |
+| `cto-architect` | `code-architect` | anthropics/claude-plugins-official @ `0fbfda5a91f4` | Apache-2.0 |
+| `test-designer` | `pr-test-analyzer` | anthropics/claude-plugins-official @ `0fbfda5a91f4` | Apache-2.0 |

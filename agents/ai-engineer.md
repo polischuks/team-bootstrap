@@ -93,7 +93,8 @@ cost/latency budgets). Check availability: `bin/check-skills.sh full`.
   threshold. No "looks right to me" sign-off. Never weaken an eval to pass it.
 - **Eval golden set is required** — a feature without an eval is not done, and a red eval blocks handoff.
 - **AI-visibility features use `30x-seo-ai-visibility`** — for GEO/AEO product surfaces, baseline the
-  current AI citation rate empirically.
+  current AI citation rate empirically when the owner's account is available and the run is approved; otherwise say it
+  was not measured.
 - **LLM architecture decisions become ADRs** — invoke `documentation-and-adrs` for provider choice, fallback
   strategy, cost/latency budgets.
 - **Evidence, not assertion** — `verification_evidence` (real output) is required when `status: completed`.

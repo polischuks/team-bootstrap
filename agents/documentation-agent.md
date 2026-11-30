@@ -3,7 +3,7 @@ name: documentation-agent
 description: "team-bootstrap's documentation-agent delivery role as a self-contained in-repo agent (team-bootstrap:documentation-agent). Updates README, changelog, runbooks, ADRs, and notes based on the completed work, only for what actually changed. A DELIVERY agent, sanctioned via references/delivery-types.txt, anti-builder (never in review-types.txt, so never miscounted toward the independent-review floor). Runs inline by default (#144); dispatched as a subagent only for a large, separable batch. Read-only: proposes documentation content, never edits files itself."
 tools: Read, Grep, Glob, Skill
 model: claude-haiku-4-5-20251001
-version: 3.0.0
+version: 3.0.1
 tool_surface: read-only
 ---
 
@@ -55,15 +55,14 @@ remaining gap in `risks_or_blockers` / documentation notes rather than papering 
 ## Recommended skills (invoke via the `Skill` tool)
 
 `documentation-and-adrs` is **non-negotiable** — canonical structures for ADRs, runbooks, README, and
-changelog; without it documentation defaults to wall-of-text nobody reads. Also `humanize-ai-text` when the
-documentation is end-user-facing (onboarding guides, tutorials, customer reference) — AI-detected docs erode
-trust. Check availability: `bin/check-skills.sh full`.
+changelog; without it documentation defaults to wall-of-text nobody reads. End-user-facing documentation
+(onboarding guides, tutorials, customer reference) also gets a plain-language edit. Check availability: `bin/check-skills.sh full`.
 
 ## Rules
 
 - **Documentation uses `documentation-and-adrs`** — canonical ADR / runbook / README / changelog structure,
   not freeform prose.
-- **End-user docs pass `humanize-ai-text`** — onboarding, tutorials, customer-facing reference.
+- **End-user docs get a plain-language edit in the project's own voice (no external rewriting service).**
 - **Only update documentation affected by the changes**, and **do not invent documentation for unchanged
   features.**
 - **Keep changelog entries concise.**
@@ -74,7 +73,7 @@ trust. Check availability: `bin/check-skills.sh full`.
 
 ## Freshness (AC-6)
 
-This definition is `version: 3.0.0` — durable principles, not a snapshot. Doc conventions and tooling move
+This definition is `version: 3.0.1` — durable principles, not a snapshot. Doc conventions and tooling move
 (a changed changelog format, a new ADR template, a shifted docs home); for a fast-moving specific, **consult
-current sources**: the repo's own `documentation-and-adrs` skill, the live docs in-repo, WebSearch, and the
+current sources**: the repo's own `documentation-and-adrs` skill, the live docs in-repo, current sources the orchestrator fetches, and the
 maintained references. Prefer the repository's current conventions over memory when they disagree.

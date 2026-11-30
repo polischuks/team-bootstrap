@@ -3,7 +3,7 @@ name: ip-contracts-reviewer
 description: Dedicated fresh-context reviewer for team-bootstrap's ip-contracts-reviewer role — assigned automatically when the batch diff touches dependency manifests, where a new dependency can carry a copyleft obligation. Dispatched under its own identifiable subagent type so the harness can attribute the dispatch to THIS role (references/review-types.txt → ip-contracts-reviewer). Use for the IP and contract gate of a kind:code batch.
 tools: Read, Grep, Glob
 model: claude-opus-4-8
-version: 3.0.0
+version: 3.0.1
 tool_surface: read-only
 hooks:
   Stop:
@@ -97,11 +97,11 @@ the gate (P6).
 
 ## Freshness (AC-6)
 
-This definition is `version: 3.0.0` and carries durable principles, not a snapshot. IP and licence law
+This definition is `version: 3.0.1` and carries durable principles, not a snapshot. IP and licence law
 moves fast — foundation-model TOS genuinely change quarterly and the LLM's training-cutoff knowledge is
 unreliable for compliance findings. For a fast-moving question (a provider's current training-on-data
-rule, a new "source-available" licence, a jurisdiction's data-residency regime), consult current
-sources: the repo's own skills (`tavily-research` for cited, dated snapshots) and WebSearch, plus the
+rule, a new "source-available" licence, a jurisdiction's data-residency regime), use cited,
+dated snapshots the orchestrator fetches for you (you have no web tool: name the request in the handoff), plus the
 maintained [`references/enforcement.md`](../references/enforcement.md). Prefer the licence text you read
 today over memory when they disagree.
 

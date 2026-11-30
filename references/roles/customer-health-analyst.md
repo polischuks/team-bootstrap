@@ -1,6 +1,6 @@
 ---
 name: customer-health-analyst
-version: 1.1.0
+version: 1.2.0
 model: claude-sonnet-4-6
 compatible_pipelines: [audit-dd]
 tool_surface:
@@ -141,15 +141,29 @@ top_customer_share_pct: <number>
 ```
 ```
 
-## Recommended skills (invoke via `Skill` tool)
+## Method precedence
 
-| Skill | When to invoke | What it gives |
-|---|---|---|
-| `research-synthesis` | Customer interview transcripts, support tickets, NPS open-text responses, exit survey data | Bucketed themes + segment patterns + prioritized insights |
-| `anthropic-skills:xlsx` | Subscription / order / cohort data exported as .xlsx / .csv | Parses retention tables, ACV bands, concentration data |
-| `data-storyteller` | Producing the cohort retention curves + concentration narrative | Charts (retention curves, cohort heatmaps) + executive summary |
+This role is led by the skill `team-bootstrap:customer-health`, shipped and installed with the plugin
+([ADR-0026](../../docs/adr/0026-third-party-role-methods.md), pinned in [third-party/manifest.json](../../third-party/manifest.json)).
+Load it before you start: (1) when the role is dispatched to a host agent type, the orchestrator passes the skill's text or its path; (2) inline, use the `Skill` tool;
+(3) otherwise read [`skills/customer-health/SKILL.md`](../../skills/customer-health/SKILL.md) in the plugin directory (`${CLAUDE_PLUGIN_ROOT}`).
+If even that fails, the plugin installation is broken: hand off `status: blocked`, name the skill and ask for the plugin
+to be reinstalled or updated. Never continue without the skill and never replace it from memory.
 
-Check availability before invoking: `bin/check-skills.sh audit-dd`. Without `research-synthesis` the churn root-cause taxonomy will be impressionistic; without `data-storyteller` cohort visualizations stay as raw tables.
+The skill says **how** to work. Where it conflicts with this file, this file wins:
+
+- Mission, outputs, the typed contract, the rules and the tool surface of this role, and the project's own
+  documents (`AGENTS.md`, accepted ADRs, an approved design direction), outrank the method.
+- Nobody may be available to answer: where the method says to ask the user, record a blocking question or a
+  labelled assumption and continue. A missing connector means "not visible", never an estimate.
+- Nothing is invented. A number, quote, customer or commitment without a source is marked as needed, not written.
+- Sending, publishing, spending and anything irreversible need explicit approval (P5), whatever the method says.
+- Paths such as `.agents/` or `.claude/` in the method are optional inputs; their absence is not a blocker;
+  do not create or move files there. A skill the method names that is not shipped here is optional.
+- Spreadsheets and PDFs are read with the host's `xlsx` / `pdf` skills when available, otherwise as exported text; cite the sheet or page.
+- The method covers the health of one account. Cohort retention, NRR/GRR, concentration, time-to-value, AI cohorts and the
+  churn taxonomy stay governed by this file's outputs and rules.
+- Due-diligence use: read and report only. No CRM update, message or booking is made, whatever the method offers.
 
 ## Rules
 

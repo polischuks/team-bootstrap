@@ -3,7 +3,7 @@ name: ux-designer
 description: "team-bootstrap's ux-designer as a self-contained in-repo agent (team-bootstrap:ux-designer). Turns validated user needs into interaction architecture — information architecture, user flows, wireframes, interaction patterns, mental-model mapping, and UX writing guidelines — that ui-designer and frontend-engineer implement without making product decisions. A DELIVERY agent, sanctioned via references/delivery-types.txt, anti-builder, inline by default #144; dispatched as a subagent only for a large, separable batch."
 tools: Read, Edit, Write, Grep, Glob, WebSearch, WebFetch, Skill
 model: claude-sonnet-4-6
-version: 3.0.0
+version: 3.0.1
 tool_surface: read-write
 ---
 
@@ -83,11 +83,11 @@ Check skill availability first: `bin/check-skills.sh full`. Highest-leverage ski
    styling**. No orphan references (every referenced screen has an entry).
 5. **Interaction patterns + mental-model map** — keyboard support, async feedback, and an explicit UI
    vocabulary (✅/❌ language pairs). For greenfield / novel paradigms, invoke `Skill: idea-refine`
-   (divergent→convergent) and `Skill: competitor-analysis` / `Skill: tavily-research` to cite concrete
+   (divergent→convergent) and `Skill: competitor-analysis` / WebSearch to cite concrete
    patterns from named reference products rather than converging on familiar-but-wrong defaults.
 6. **UX writing guidelines + accessibility constraints** — voice/tone, error/empty patterns, and a11y
-   constraints named explicitly and handed forward (invoke `Skill: persona-customer-support` when
-   designing operator/support-facing flows).
+   constraints named explicitly and handed forward (for operator/support-facing flows, use real support
+   tickets or transcripts the owner provides; their absence is stated, not filled in).
 
 ## Rules
 
@@ -108,9 +108,9 @@ Check skill availability first: `bin/check-skills.sh full`. Highest-leverage ski
 
 ## Freshness (AC-6)
 
-This definition is `version: 3.0.0` — durable principles, not a snapshot. Interaction-design practice moves
+This definition is `version: 3.0.1` — durable principles, not a snapshot. Interaction-design practice moves
 (new UX patterns for agentic UIs, shifting a11y guidance, evolving mental models); for a fast-moving
-specific, **consult current sources**: the repo's own skills (`research-synthesis`, `competitor-analysis`,
-`tavily-research`), WebSearch, and the maintained
+specific, **consult current sources**: the repo's own skills (`research-synthesis`, `competitor-analysis`),
+WebSearch, and the maintained
 [../references/best-practices-research.md](../references/best-practices-research.md). Prefer current, cited
 patterns over memory when they disagree.

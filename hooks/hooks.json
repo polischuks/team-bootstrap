@@ -104,6 +104,12 @@
           {
             "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/bin/session-context.sh SessionStart"
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/bin/install-skills.sh --session",
+            "timeout": 120,
+            "async": true
           }
         ]
       }

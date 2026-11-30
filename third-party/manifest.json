@@ -1,0 +1,264 @@
+{
+  "_comment": "Third-party methods that lead team-bootstrap roles (ADR-0026). kind=skill ships in skills/<name>; kind=agent is embedded in the role. To update one: new commit, re-read the whole text, replace the files and hashes, run bin/check-third-party.sh --write .",
+  "methods": [
+    {
+      "kind": "skill",
+      "name": "copywriting",
+      "roles": [
+        "product-marketer"
+      ],
+      "repo": "coreyhaines31/marketingskills",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "path": "skills/copywriting",
+      "license": "MIT",
+      "sha256": {
+        "LICENSE": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "SKILL.md": "86dc0466493e8ac59ab17a8f28fd1403e2a322921ed2a8f96b2d0c442ad99d01",
+        "references/ai-tells.md": "b98c3a19b3a75c714d69e80a0076e4c07244b0e833c2ce81ff2631224fb7f7b2",
+        "references/copy-frameworks.md": "4db06c481a904be3e4571ad8f671532c97ec186ddf0fb8aee3e3a56ef8e3d441",
+        "references/natural-transitions.md": "9bd61b0de5be2c4de4ce130c68236b4f290b12737823827a458bb2b4c8584683"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "product-marketing",
+      "roles": [
+        "product-marketer"
+      ],
+      "repo": "coreyhaines31/marketingskills",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "path": "skills/product-marketing",
+      "license": "MIT",
+      "sha256": {
+        "LICENSE": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "SKILL.md": "8dbccc22998b3cac194c3509fa93d119163b82c9b0a1ce573e6737e5a5ccf555",
+        "references/brand-voice.md": "932f3453db2761f03050792e39800150495dab449750b40913a4314ea97e7672"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "cro",
+      "roles": [
+        "funnel-auditor"
+      ],
+      "repo": "coreyhaines31/marketingskills",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "path": "skills/cro",
+      "license": "MIT",
+      "sha256": {
+        "LICENSE": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "SKILL.md": "0f8588aba125de102498ca3bbaa0151c8ebffa0a7ad85c14d992ef16db02fb2d",
+        "references/experiments.md": "bbcc356c0af36cfaa4556bf9e929deac30c65cafb37f909d7c51d4777fe254ca",
+        "references/form.md": "49b8f29b3da1ae6510572288cad3eb1f3d43a969373443be98b38639746587e6"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "customer-research",
+      "roles": [
+        "growth-marketer"
+      ],
+      "repo": "coreyhaines31/marketingskills",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "path": "skills/customer-research",
+      "license": "MIT",
+      "sha256": {
+        "LICENSE": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "SKILL.md": "b9f9c4bd9fe43e500258be5fac79e3b35a242914526e24dec812042267e40a06",
+        "references/interviews-and-surveys.md": "56adecdc40af1242464937100349fc1a161627394909551720494bc5ee537076",
+        "references/source-guides.md": "be2c9760468315851fdccba7dc9c4af5b3eb07686aa9ab2150ee322063f9dd31"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "competitor-profiling",
+      "roles": [
+        "market-analyst"
+      ],
+      "repo": "coreyhaines31/marketingskills",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "path": "skills/competitor-profiling",
+      "license": "MIT",
+      "sha256": {
+        "LICENSE": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "SKILL.md": "ebe96d2a92094b6da24b7b1be489302dcd547f4aabf5b820778605cbb4ef741d",
+        "references/templates.md": "710d78cb519012eb7e39f63643e22d7b9026c91c569262b44c45535c10717a91",
+        "references/tool-reference.md": "fda64910bc1b3a2bc7df21c15701220849b4b79a58a51f9d3ccae1b7311dbd79"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "community-marketing",
+      "roles": [
+        "community-manager"
+      ],
+      "repo": "coreyhaines31/marketingskills",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "path": "skills/community-marketing",
+      "license": "MIT",
+      "sha256": {
+        "LICENSE": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "SKILL.md": "d5b84b418c3010bee36a19bb4ad45b8b39aebcc96d98c65ae8bd68e3b13333c5",
+        "references/community-models.md": "6da82069b761bc557803d497b091c60c0798f921fe9c81c45c45bc4d7d7240cd"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "churn-prevention",
+      "roles": [
+        "customer-success-manager"
+      ],
+      "repo": "coreyhaines31/marketingskills",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "path": "skills/churn-prevention",
+      "license": "MIT",
+      "sha256": {
+        "LICENSE": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "SKILL.md": "ddfa4dda517edade4e5b49254fff037a037ed83d66cf7f4e84a676495823eea6",
+        "references/cancel-flow-patterns.md": "d64b9282b956da6831ec97a1fffda5841c5c43a71721b512b66b04bde104c139",
+        "references/dunning-playbook.md": "24b96a01cfba174c9f3adde66d417e7282c0cf31789c2719e6bd37b8ad2ecf8c"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "write-spec",
+      "roles": [
+        "product-manager"
+      ],
+      "repo": "anthropics/knowledge-work-plugins",
+      "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "path": "product-management/skills/write-spec",
+      "license": "Apache-2.0",
+      "sha256": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "SKILL.md": "ca6670913878b4ac4582727562bfced5271492a5a800d934f68c9e7bc1cd4dcc"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "synthesize-research",
+      "roles": [
+        "ux-researcher"
+      ],
+      "repo": "anthropics/knowledge-work-plugins",
+      "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "path": "product-management/skills/synthesize-research",
+      "license": "Apache-2.0",
+      "sha256": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "SKILL.md": "ae98c11102545c911a1ea5d8527be0e08a3db8e53327f2865f0db19bbb2d7e9c"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "stakeholder-update",
+      "roles": [
+        "stakeholder-communicator"
+      ],
+      "repo": "anthropics/knowledge-work-plugins",
+      "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "path": "product-management/skills/stakeholder-update",
+      "license": "Apache-2.0",
+      "sha256": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "SKILL.md": "bcdb8ee95dc34d025dcc3d98e7435c4dca45930581b3b7a8707f8770dd364e79"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "incident-response",
+      "roles": [
+        "incident-responder"
+      ],
+      "repo": "anthropics/knowledge-work-plugins",
+      "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "path": "engineering/skills/incident-response",
+      "license": "Apache-2.0",
+      "sha256": {
+        "LICENSE": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+        "SKILL.md": "9eaa7a974c90395ac7116e82710f74546f38e69f735d78f684ee13fd79646e9a"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "customer-health",
+      "roles": [
+        "customer-health-analyst"
+      ],
+      "repo": "anthropics/knowledge-work-plugins",
+      "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "path": "sales/skills/customer-health",
+      "license": "Apache-2.0",
+      "omit": [
+        "- Work silently between tool calls",
+        "- Scheduled or unattended runs"
+      ],
+      "omit_reason": "these rules widen what the role may do on its own (act through connectors, run unattended); that is decided by the host and the owner (P3, P5)",
+      "sha256": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "SKILL.md": "dcfcae0bce25de315e575a783c66fc7509d479cab4045d5f9ce53831ed2363d1"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "frontend-design",
+      "roles": [
+        "ui-designer",
+        "frontend-engineer"
+      ],
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0fbfda5a91f4adc311daca25acc99132f40f0b6e",
+      "path": "plugins/frontend-design/skills/frontend-design",
+      "license": "Apache-2.0",
+      "sha256": {
+        "LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "SKILL.md": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+      }
+    },
+    {
+      "kind": "skill",
+      "name": "unit-economics",
+      "roles": [
+        "financial-analyst"
+      ],
+      "repo": "anthropics/financial-services",
+      "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+      "path": "plugins/vertical-plugins/private-equity/skills/unit-economics",
+      "license": "Apache-2.0",
+      "sha256": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "SKILL.md": "e2d1493ca6d312723eb60132ec0ab155d8c763761fd47a5af79ca93a701d6ac3"
+      }
+    },
+    {
+      "kind": "agent",
+      "name": "code-architect",
+      "roles": [
+        "cto-architect"
+      ],
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0fbfda5a91f4adc311daca25acc99132f40f0b6e",
+      "path": "plugins/feature-dev/agents/code-architect.md",
+      "license": "Apache-2.0",
+      "sha256": {
+        "AGENT.upstream.txt": "c50fb08d59a4bbd19660860626a049e44cf1a2b0c1cf782e6c7a99ba7e71b0c3",
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    },
+    {
+      "kind": "agent",
+      "name": "pr-test-analyzer",
+      "roles": [
+        "test-designer"
+      ],
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0fbfda5a91f4adc311daca25acc99132f40f0b6e",
+      "path": "plugins/pr-review-toolkit/agents/pr-test-analyzer.md",
+      "license": "Apache-2.0",
+      "sha256": {
+        "AGENT.upstream.txt": "fcb1cde9ba7b21694b508766a8d6a79bc91bed9982f828f816210059934f46b4",
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    }
+  ]
+}

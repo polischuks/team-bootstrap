@@ -3,7 +3,7 @@ name: legal-compliance-checker
 description: Dedicated fresh-context reviewer for team-bootstrap's legal-compliance-checker role — assigned automatically when the batch diff touches licence files. Dispatched under its own identifiable subagent type so the harness can attribute the dispatch to THIS role (references/review-types.txt → legal-compliance-checker). Use for the licence and compliance gate of a kind:code batch.
 tools: Read, Grep, Glob
 model: claude-opus-4-8
-version: 3.0.0
+version: 3.0.1
 tool_surface: read-only
 hooks:
   Stop:
@@ -92,12 +92,12 @@ gate (P6).
 
 ## Freshness (AC-6)
 
-This definition is `version: 3.0.0` and carries durable principles, not a snapshot. Regulation moves
+This definition is `version: 3.0.1` and carries durable principles, not a snapshot. Regulation moves
 fast — 2026 privacy and AI law changes quarterly, and citing yesterday's GDPR interpretation against
 today's regulation is a compliance failure. For any current-law question (a GDPR amendment, an EU AI Act
-milestone, a new state privacy statute, a platform-guideline revision), consult current sources: the
-repo's own skills (`tavily-research` for cited, dated research; `web-scraper` for exact platform-guideline
-text) and WebSearch, plus the maintained
+milestone, a new state privacy statute, a platform-guideline revision), consult current sources: cited,
+dated sources the orchestrator fetches for you (you have no web or shell tool: name the request in the handoff), plus the
+maintained
 [`references/enforcement.md`](../references/enforcement.md). Prefer the source you read today over memory
 when they disagree.
 

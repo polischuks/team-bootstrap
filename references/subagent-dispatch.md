@@ -207,3 +207,17 @@ the warn-phase `role-telemetry.jsonl`. Only a passing probe authorizes the enfor
 **Honest limit carried forward:** per-role raises the **degradation** floor (partial collapse now caught under
 enforce), NOT the **forgery** bar — four decoy no-op dispatches under the four dedicated types still satisfy it.
 Dispatch ≠ completion (`check-review-ack`).
+
+## A playbook role led by a skill gets the skill at dispatch (ADR-0026)
+
+`market-analyst`, `financial-analyst`, `customer-health-analyst`, `funnel-auditor` and `incident-responder` are still
+playbooks and go to host agent types, which preload nothing. The dispatch prompt therefore carries the text of
+`skills/<name>/SKILL.md` or its absolute path with an instruction to read it first; without that the role must block.
+
+## Script-backed skills run on the main thread (ADR-0026)
+
+`web-scraper`, `image-generation` and `30x-seo-ai-visibility` need a shell (and the last two a key or a paid account of
+the owner). Most roles that use them have no `Bash` on purpose: a read-only reviewer does not get a shell to fetch a
+page. Inline roles use the main thread's shell. A **dispatched** role without `Bash` names the exact request in its
+handoff (`status: needs_input`); the orchestrator runs the skill, with approval where its notice asks for it, and passes
+the result back as evidence. `bin/install-skills.sh --doctor` says which skills are ready and what the others need.

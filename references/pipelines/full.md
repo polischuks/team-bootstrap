@@ -198,12 +198,12 @@ When 2+ of {CSM, partnerships, community} run, they execute in parallel as separ
 - AI search posture works with community-manager on which community surfaces influence AI citations
 - Growth loops incorporate CSM expansion loops + community advocacy loops + partnership amplification loops
 
-**Skill-blocking constraint:** All three v1.5 roles have strictly required skills that cause `status: blocked` if missing. Unlike other roles where skills degrade gracefully:
+**Skill-blocking constraint:** every role led by a shipped skill (see [role-registry.md](../role-registry.md)), and `partnerships-lead`, needs its skill. A missing `idea-refine` is installed in Phase 0; a broken shipped skill needs the plugin reinstalled. Among the post-release roles:
 
 | Role | Blocking skills | Why blocking |
 |---|---|---|
-| `customer-success-manager` | `persona-customer-support`, `research-synthesis`, `humanize-ai-text` | CSM comms can't be AI-detectable without destroying customer trust |
-| `partnerships-lead` | `idea-refine`, `humanize` | Partnership outreach gets autoflagged when AI-detected; thesis convergence requires structured narrowing |
-| `community-manager` | `humanize`, `humanize-ai-text` | Communities reject AI-detected content faster than any other audience; non-negotiable |
+| `customer-success-manager` | `team-bootstrap:churn-prevention` (shipped) | the skill that leads the role |
+| `community-manager` | `team-bootstrap:community-marketing` (shipped) | the skill that leads the role |
+| `partnerships-lead` | `idea-refine` | thesis convergence requires structured narrowing |
 
 If a blocking skill is missing, the role returns `status: blocked` with the skill named in `risks_or_blockers`. The pipeline halts (per [failure-policy.md](../failure-policy.md)) until the skill is installed or the role is explicitly excluded.

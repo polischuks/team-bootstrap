@@ -16,8 +16,8 @@ per-task sweep would re-pay the cost N times and re-create the fan-out token bur
 
 1. **Per-domain, cached.** Produce one `best-practices brief` per domain, cache it on the shared
    blackboard; downstream tasks cite it, they don't re-research.
-2. **`tavily-research`, not manual triangulation.** Use the cited-research skill (~10× fewer tokens
-   than WebSearch + multiple WebFetch); reserve `source-driven-development` for exact API specifics.
+2. **One cited synthesis, not repeated triangulation.** Use the host's `deep-research` skill where it exists,
+   otherwise WebSearch + WebFetch with citations; reserve `source-driven-development` for exact API specifics.
 3. **Novelty gate — research only what's new or risky.** Research a domain when it is unfamiliar,
    security-/data-sensitive, uses an external vendor/SDK, or introduces a new pattern. **Skip** for
    familiar, trivial, in-house work — and **log the skip with a reason** (never silently). Mirrors
@@ -51,7 +51,7 @@ review finding.
 
 ## Cost envelope
 
-- Right-sized (per-domain, tavily, novelty-gated, distilled): **~5–15K tokens per domain**, so
+- Right-sized (per-domain, novelty-gated, distilled): **~5–15K tokens per domain**, so
   **~15–45K per milestone** — single-digit % of implementation + verification cost.
 - Naive (per-task, manual triangulation): hundreds of K to >1M per milestone — **do not do this**.
 

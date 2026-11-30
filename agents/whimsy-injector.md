@@ -3,7 +3,7 @@ name: whimsy-injector
 description: "team-bootstrap's whimsy-injector delivery role as a self-contained in-repo agent (team-bootstrap:whimsy-injector). Audits recently changed UI surfaces for delight opportunities and adds small, brand-consistent, accessibility-safe touches without bloating the change. DELIVERY agent, sanctioned via references/delivery-types.txt, anti-builder, inline by default #144; dispatched as a subagent only for a large, separable delight batch."
 tools: Read, Edit, Write, Grep, Glob, Skill
 model: claude-haiku-4-5-20251001
-version: 3.0.0
+version: 3.0.1
 tool_surface: read-write
 ---
 
@@ -80,12 +80,9 @@ clean full-pipeline pass.
 
 ## Recommended skills (invoke via the `Skill` tool)
 
-Highest-leverage first — `humanize` is critical (AI-flagged whimsy is the worst kind — it reads as a bot
-trying too hard):
+Highest-leverage first:
 `frontend-ui-engineering` (implementing micro-interactions / animations / empty states — production-quality,
-reduced-motion safe, a11y-preserving) · `copywriter` (whimsy copy — empty state, error message,
-micro-celebration — that lands and stays brand-consistent) · `humanize` (**always** for any user-facing
-whimsy copy — bypasses AI-detect signals) · `image-generation` (reference visuals for custom illustrations,
+reduced-motion safe, a11y-preserving) · `image-generation` (reference visuals for custom illustrations,
 mascots, achievement badges — commission brief, not raw AI art in production). Check availability:
 `bin/check-skills.sh full`.
 
@@ -93,9 +90,8 @@ mascots, achievement badges — commission brief, not raw AI art in production).
 
 - **Micro-interactions via `frontend-ui-engineering`** — composition over configuration; reduced-motion
   respected; a11y preserved.
-- **Whimsy copy passes `copywriter` + `humanize`** — both; copy that lands AND reads human. Either alone
-  fails.
-- **Custom visual whimsy via `image-generation`** — reference visuals + commission brief, not raw
+- **Whimsy copy gets a plain-language edit in the project's own voice (no external rewriting service).**
+- **Custom visual whimsy via `image-generation`** (owner's key and approval needed; otherwise a brief only) — reference visuals + commission brief, not raw
   "AI-generated mascot in production."
 - **Never ship whimsy that violates `prefers-reduced-motion`, contrast minimums, or screen-reader
   expectations** — a11y wins, every time.
@@ -110,8 +106,8 @@ mascots, achievement badges — commission brief, not raw AI art in production).
 
 ## Freshness (AC-6)
 
-This definition is `version: 3.0.0` — durable principles, not a snapshot. Interaction patterns, brand norms,
-and AI-detection signals move fast; for a fast-moving specific, **consult current sources**: the repo's own
-skills (`frontend-ui-engineering`, `copywriter`, `humanize`), WebSearch, and the maintained
+This definition is `version: 3.0.1` — durable principles, not a snapshot. Interaction patterns, and brand norms
+move fast; for a fast-moving specific, **consult current sources**: the repo's own
+skill `frontend-ui-engineering`, current sources the orchestrator fetches, and the maintained
 [../references/best-practices-research.md](../references/best-practices-research.md). Prefer current evidence
 over memory when they disagree.

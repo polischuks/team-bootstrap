@@ -41,6 +41,7 @@ credentials and repository. But the plugin is **not** inert markdown: it ships
 | `PreToolUse[Skill]` | `delivery-marker-init.sh` | the same when the model invokes the deliver skill itself |
 | `UserPromptExpansion` | `judge-tier.sh` + a `type: agent` handler | may invoke a model to size the milestone |
 | `SessionStart` | `session-context.sh` | injects the constitution and invariants as context |
+| `SessionStart` (async) | `install-skills.sh --session` | **network + write** — installs missing pinned skills into `~/.claude/skills` |
 | `PreToolUse[Agent\|Task]` | `record-dispatch.sh` | records role dispatches; rewrites the dispatch prompt via `updatedInput` |
 | `PreToolUse[Bash]` | `guard-git.sh` | **blocking** — refuses a git command, or escalates via `permissionDecision: "ask"` |
 | `PostToolBatch` | `check-review-batch.sh` | **blocking** — gates a parallel reviewer fan-out |
@@ -124,3 +125,22 @@ In scope:
 Out of scope: vulnerabilities in Claude Code itself, the Anthropic API, or
 third-party MCP servers — report those to their respective maintainers. Also out of
 scope: the `AGENTS.md` execution path described above, when used as documented.
+
+## Skill installation boundary
+
+`bin/install-skills.sh` runs at SessionStart (until one attempt without failures per plugin version; every session when
+`CLAUDE_PLUGIN_DATA` is unset) and in `/deliver` Phase 0. What it does, exactly:
+
+- **Reads** from `https://raw.githubusercontent.com` (or `TEAM_BOOTSTRAP_SKILL_MIRROR`, https/file only) the files listed in
+  `skills-lock.json` at the pinned commit. Nothing about the user or project is sent. A SHA-256 mismatch installs nothing
+  and stops the run.
+- **Changes** the verified text only as declared: `edits` in the lock, frontmatter reduced to an allowlist, a visible
+  "Modified by team-bootstrap" line. A skill that runs a shell command while loading is refused.
+- **Writes** new directories under `~/.claude/skills/` (the files, plus `.team-bootstrap-source`; for script skills `run.sh`
+  and `.team-bootstrap-requires`) and a stamp in `CLAUDE_PLUGIN_DATA`. It never replaces an existing skill; only an explicit
+  `--adopt` does, and it keeps the old entry in `~/.claude/skills-replaced`.
+- **Executes** nothing it downloads. A role or person who later runs a script skill's `run.sh` builds a private Python
+  environment from hash-pinned wheels (transitive packages included) and runs the reviewed script.
+
+A skill is an instruction to the model: changing the lock, the manifest, `skills/` or `third-party/` is a control-surface
+edit. `TEAM_BOOTSTRAP_SKILL_INSTALL=off` disables downloading.

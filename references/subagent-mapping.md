@@ -110,9 +110,9 @@ scope** — P1 sanctions running these roles inline there, and the gate skips it
 | `partnerships-lead` | `business-analyst` | `integration-heavy → backend-architect` (for technical vetting); `content-partner-heavy → trend-researcher` | `trend-researcher`, `content-creator`, `general-purpose` |
 | `community-manager` | `content-creator` | `support-heavy → support-responder`; `developer-community → frontend-developer` | `support-responder`, `feedback-synthesizer`, `general-purpose` |
 
-**Inline-only by default:** All three roles produce strategic artifacts (retention model, partnership thesis, community channel strategy) that downstream roles inherit. Importantly, all three are **skill-dependent by design** — their outputs require specific local skill invocations at named workflow steps; the harness validates skill availability before role dispatch. Dispatch as subagent only with explicit `--isolate` when running a strategy-only review with no downstream consumer.
+**Inline-only by default:** All three roles produce strategic artifacts (retention model, partnership thesis, community channel strategy) that downstream roles inherit. Importantly, all three are **skill-dependent by design** — their outputs require specific local skill invocations at named workflow steps; `/deliver` Phase 0 verifies and installs skills before the run. Dispatch as subagent only with explicit `--isolate` when running a strategy-only review with no downstream consumer.
 
-**Skill-blocking constraint:** These three roles have strictly required skills (`humanize` / `humanize-ai-text` / `persona-customer-support` / `research-synthesis` / `idea-refine`) that cause `status: blocked` if missing. Unlike other roles where skills degrade gracefully, communications-facing roles cannot fall back to AI-detectable output without destroying trust permanently.
+**Skill-blocking constraint:** `partnerships-lead` requires `idea-refine`; `customer-success-manager` and `community-manager` require the plugin skill that leads them (ADR-0026). A missing `idea-refine` is installed by `bin/install-skills.sh`; a broken shipped skill needs the plugin reinstalled. If neither helps, the role returns `status: blocked`. No role depends on a skill that sends text to an outside service (ADR-0026).
 
 ## Audit-DD roles (v1.2 — commercial / financial DD)
 
@@ -149,7 +149,7 @@ These roles **must not** be dispatched as subagents (see [subagent-dispatch.md](
 - All other `audit-dd` roles — see Audit-DD section above; cross-axis correlations need shared context
 - `ux-designer`, `ui-designer` — see Design roles section above; design artifacts (IA / tokens / prototype) inherited by downstream roles
 - `product-marketer`, `growth-marketer` — see Marketing roles section above; positioning / pricing / channel decisions inherited by downstream release + communication roles
-- `customer-success-manager`, `partnerships-lead`, `community-manager` — see v1.5 Customer/Partnership/Community section above; strategic artifacts inherited; communications roles also skill-blocked from AI-detectable fallbacks
+- `customer-success-manager`, `partnerships-lead`, `community-manager` — see v1.5 Customer/Partnership/Community section above; strategic artifacts inherited; communications roles also led by a shipped skill or a required one
 
 Their `preferred_subagent_types` is still set (for the rare override case: e.g. user explicitly requests `--isolate` on an architect role for compliance separation). The default is inline.
 

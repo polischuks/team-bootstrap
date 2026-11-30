@@ -9,6 +9,7 @@
   },
   "homepage": "https://github.com/polischuks/team-bootstrap",
   "repository": "https://github.com/polischuks/team-bootstrap",
+  "skills": ["./", "./skills/"],
   "keywords": [
     "claude-code",
     "agents",
